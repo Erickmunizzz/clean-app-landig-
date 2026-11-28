@@ -7,6 +7,7 @@
     { "source": "/login", "destination": "/admin/login", "permanent": false },
     { "source": "/login/admin", "destination": "/admin/login", "permanent": false },
     { "source": "/login/cleaner", "destination": "/cleaner/login", "permanent": false },
+    { "source": "/pricing", "destination": "/planos", "permanent": false },
     { "source": "/subscribe", "destination": "/planos", "permanent": false }
   ],
   "headers": [
