@@ -207,3 +207,6 @@ h1, h2, h3, h4, h5, h6, strong { color: #0f172a; }
 .nexus-sections p.cma-form-note { margin: 0; font-size: .8rem; }
 .nexus-sections .cma-migration-form button { justify-self: start; }
 .cma-cookie-reopen { border: 0; background: transparent; color: #475569; font: inherit; font-size: .8rem; cursor: pointer; text-decoration: underline; }
+
+/* Keep monthly savings separate from the existing annual billing view. */
+.nexus-sections #pricing:has([data-billing="year"][aria-pressed="true"]) [data-monthly-price] { display: none; }
