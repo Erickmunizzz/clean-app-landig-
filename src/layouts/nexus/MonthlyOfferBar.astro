@@ -54,12 +54,14 @@ const endsAt = import.meta.env.PUBLIC_CLEANMA_MONTHLY_OFFER_ENDS_AT || "";
 
 <style>
   .cma-offer-bar:not([hidden]) {
+    position: absolute;
+    inset: 0 0 auto;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 0 0.55rem;
-    padding: 0.3rem 0.75rem;
+    padding: 0 0.75rem;
     border-block: 1px solid #243960;
     background: #10213d;
     color: #eaf3ff;
@@ -76,7 +78,7 @@ const endsAt = import.meta.env.PUBLIC_CLEANMA_MONTHLY_OFFER_ENDS_AT || "";
     white-space: nowrap;
   }
 
-  :global(#pricing:has([data-billing="year"][aria-pressed="true"]) [data-cma-offer]) {
+  :global(#pricing:has([data-billing="year"][aria-pressed="true"]) [data-cma-offer]:not(.cma-monthly-offer-badge)) {
     display: none;
   }
 
