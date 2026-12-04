@@ -22,9 +22,9 @@ const { pathname } = Astro.url;
 
 <header
   class={`header z-50 w-full transition-all duration-300 ${settings.sticky_header ? "fixed top-0" : ""}`}
-><div id="cleanma-urgency-bar" style="width:100%;background:#111827;color:#ffffff;font-size:13px;line-height:1.4;padding:8px 14px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;text-align:center;z-index:50;">
+><div id="cleanma-urgency-bar" style="width:100%;background:#0038ff;color:#ffffff;font-size:15px;line-height:1.35;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;z-index:50;">
   <span>Offer ends in</span>
-  <strong id="cleanma-countdown" style="font-variant-numeric:tabular-nums;letter-spacing:0.5px;">23:59:59</strong>
+  <strong id="cleanma-countdown" style="color:#ffffff;font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:0.5px;">23:59:59</strong>
   <span>— lock in promotional pricing before it expires.</span>
 </div>
 
