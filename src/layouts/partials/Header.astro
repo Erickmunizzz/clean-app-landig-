@@ -22,7 +22,37 @@ const { pathname } = Astro.url;
 
 <header
   class={`header z-50 w-full transition-all duration-300 ${settings.sticky_header ? "fixed top-0" : ""}`}
->
+><div id="cleanma-urgency-bar" style="width:100%;background:#111827;color:#ffffff;font-size:13px;line-height:1.4;padding:8px 14px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;text-align:center;z-index:50;">
+  <span>Offer ends in</span>
+  <strong id="cleanma-countdown" style="font-variant-numeric:tabular-nums;letter-spacing:0.5px;">23:59:59</strong>
+  <span>— lock in promotional pricing before it expires.</span>
+</div>
+
+<script>
+  (function () {
+    const STORAGE_KEY = "cleanma_24h_promo_deadline";
+    const TWENTY_FOUR_HOURS = 24 * 60 * 60 * 1000;
+    let deadline = Number(localStorage.getItem(STORAGE_KEY));
+
+    if (!deadline || Number.isNaN(deadline) || deadline <= Date.now()) {
+      deadline = Date.now() + TWENTY_FOUR_HOURS;
+      localStorage.setItem(STORAGE_KEY, String(deadline));
+    }
+
+    const el = document.getElementById("cleanma-countdown");
+    function updateTimer() {
+      if (!el) return;
+      const diff = Math.max(0, deadline - Date.now());
+      const hours = String(Math.floor(diff / 3600000)).padStart(2, "0");
+      const minutes = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      const seconds = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      el.textContent = `${hours}:${minutes}:${seconds}`;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  })();
+</script>
   <nav class="navbar container relative z-30">
     <!-- logo -->
     <div class="order-0">
