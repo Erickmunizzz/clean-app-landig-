@@ -158,7 +158,9 @@ const { title, meta_title, description, image, noindex, canonical } =
     }
 
     {/* <TwSizeIndicator /> */}
-    <Header />
+    <Header>
+      <slot name="after-navigation" slot="after-navigation" />
+    </Header>
     <main id="main-content" class="overflow-x-hidden md:overflow-x-auto">
       <slot />
     </main>

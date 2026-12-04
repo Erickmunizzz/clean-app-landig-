@@ -1,6 +1,7 @@
 ---
 import Base from "@/layouts/Base.astro";
 import VideoShowcase from "@/layouts/components/VideoShowcase.astro";
+import MonthlyOfferBar from "@/layouts/nexus/MonthlyOfferBar.astro";
 import NexusSections from "@/layouts/nexus/Sections.astro";
 import { getListPage } from "@/lib/contentParser.astro";
 import { markdownify } from "@/lib/utils/textConverter";
@@ -14,6 +15,7 @@ const homepageData: Homepage = homepage.data;
   description="Automate your UK cleaning business with CleanMa. Manage schedules and teams, track GPS check-ins, automate payments and give clients a dedicated portal."
   canonical="https://cleanmaapp.com/"
 >
+  <MonthlyOfferBar slot="after-navigation" />
   <!-- Banner -->
   <section id="hero" class="section-ph relative overflow-hidden">
     <div class="container relative">

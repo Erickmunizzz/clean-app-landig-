@@ -1,0 +1,103 @@
+---
+// Set only for a real offer, as an ISO 8601 timestamp with an explicit time zone.
+// The same fixed 24-hour window applies to every visitor.
+const endsAt = import.meta.env.PUBLIC_CLEANMA_MONTHLY_OFFER_ENDS_AT || "";
+---
+<div class="cma-offer-bar" data-cma-offer-bar data-ends-at={endsAt} hidden>
+  <span>Monthly offer ends in</span>
+  <span class="cma-offer-clock" data-cma-offer-clock role="timer" aria-label="Hours, minutes and seconds remaining"></span>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-cma-offer-bar]");
+  const clock = bar?.querySelector<HTMLElement>("[data-cma-offer-clock]");
+  const endValue = bar?.dataset.endsAt ?? "";
+  const endsAt = /T.*(?:Z|[+-]\d{2}:\d{2})$/.test(endValue) ? Date.parse(endValue) : NaN;
+  if (bar && clock && Number.isFinite(endsAt)) {
+    const startsAt = endsAt - 24 * 60 * 60 * 1000;
+    const offerDetails = document.querySelectorAll<HTMLElement>("[data-cma-offer]");
+    const deadline = document.querySelector<HTMLTimeElement>("[data-cma-offer-deadline]");
+    if (deadline) {
+      deadline.dateTime = new Date(endsAt).toISOString();
+      deadline.textContent = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/London",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZoneName: "short",
+      }).format(endsAt);
+    }
+
+    let interval: number | undefined;
+    const tick = () => {
+      const now = Date.now();
+      const active = now >= startsAt && now < endsAt;
+      if (active) {
+        const seconds = Math.ceil((endsAt - now) / 1000);
+        const value = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+          .map((unit) => String(unit).padStart(2, "0")).join(":");
+        if (clock.textContent !== value) clock.textContent = value;
+      }
+      bar.hidden = !active;
+      for (const detail of offerDetails) detail.hidden = !active;
+      if (now >= endsAt && interval !== undefined) window.clearInterval(interval);
+    };
+
+    tick();
+    if (Date.now() < endsAt) interval = window.setInterval(tick, 250);
+    window.addEventListener("pageshow", tick);
+    document.addEventListener("visibilitychange", tick);
+  }
+</script>
+
+<style>
+  .cma-offer-bar:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 0.55rem;
+    padding: 0.3rem 0.75rem;
+    border-block: 1px solid #243960;
+    background: #10213d;
+    color: #eaf3ff;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .cma-offer-clock {
+    min-inline-size: 8ch;
+    color: #fff;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  :global(#pricing:has([data-billing="year"][aria-pressed="true"]) [data-cma-offer]) {
+    display: none;
+  }
+
+  :global(#pricing .cma-monthly-promo:not([hidden])) {
+    margin-bottom: 0.35rem;
+    font-size: 0.875rem;
+  }
+
+  :global(#pricing .cma-monthly-promo s) {
+    color: var(--tx2);
+    margin-inline-end: 0.45rem;
+  }
+
+  :global(#pricing .cma-monthly-promo span) {
+    color: var(--tx1, var(--tx2));
+    font-weight: 700;
+  }
+
+  :global(#pricing .cma-monthly-promo-note:not([hidden])) {
+    margin-top: 0.65rem;
+    color: var(--tx2);
+    font-size: 0.875rem;
+  }
+</style>
