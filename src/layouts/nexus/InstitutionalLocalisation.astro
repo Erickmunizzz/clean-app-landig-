@@ -10,6 +10,15 @@ import NewsletterLocalisation from "./NewsletterLocalisation.astro";
   const packs = import.meta.glob("../../content/landing-locales/home.*.json", { import: "default" });
   const additional = Object.entries(secondary);
   const messages = collectHomeMessages(document, [...english, ...additional.map(([text]) => ({ text }))]);
+  // Scope the only SVG translations to the fixed header menu title elements.
+  for (const label of document.querySelectorAll("header svg > title")) {
+    const node = label.firstChild;
+    const original = node?.nodeValue;
+    const key = original?.trim();
+    if (node && original && (key === "Menu Open" || key === "Menu Close")) {
+      messages.text.push({ node, key, original });
+    }
+  }
   const title = document.title;
   const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
   const originalDescription = description?.content;

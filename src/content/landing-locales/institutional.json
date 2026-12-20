@@ -372,5 +372,86 @@
     "pl": "Jeśli potrzebujesz pomocy z kontem, napisz do naszego zespołu wsparcia. Nie podawaj haseł ani danych płatniczych.",
     "da": "Skriv til vores supportteam, hvis du har brug for hjælp til din konto. Undlad venligst adgangskoder og betalingsoplysninger.",
     "nl": "Mail ons supportteam voor hulp met je account. Vermeld geen wachtwoorden of betaalgegevens."
+  },
+  "Page Not Found": {
+    "fr": "Page introuvable",
+    "de": "Seite nicht gefunden",
+    "es": "Página no encontrada",
+    "nl": "Pagina niet gevonden",
+    "pl": "Nie znaleziono strony",
+    "da": "Siden blev ikke fundet",
+    "it": "Pagina non trovata"
+  },
+  "Automate your UK cleaning business with CleanMa. Manage schedules and teams, track GPS check-ins, automate payments and give clients a dedicated portal.": {
+    "fr": "Automatisez la gestion de votre entreprise de nettoyage au Royaume-Uni avec CleanMa. Gérez vos plannings et vos équipes, suivez les pointages GPS, automatisez les paiements et mettez un portail dédié à la disposition de vos clients.",
+    "de": "Automatisieren Sie die Abläufe Ihres Reinigungsunternehmens im Vereinigten Königreich mit CleanMa. Verwalten Sie Einsatzpläne und Teams, verfolgen Sie GPS-Check-ins, automatisieren Sie Zahlungen und stellen Sie Ihren Kunden ein eigenes Portal bereit.",
+    "es": "Automatiza la gestión de tu empresa de limpieza en el Reino Unido con CleanMa. Organiza los horarios y los equipos, registra las llegadas por GPS, automatiza los pagos y ofrece a tus clientes un portal propio.",
+    "nl": "Automatiseer je schoonmaakbedrijf in het Verenigd Koninkrijk met CleanMa. Beheer roosters en teams, volg aankomsten via gps, automatiseer betalingen en geef klanten een eigen portaal.",
+    "pl": "Zautomatyzuj pracę swojej firmy sprzątającej w Wielkiej Brytanii z CleanMa. Zarządzaj grafikami i zespołami, śledź rozpoczęcie pracy z użyciem GPS, automatyzuj płatności i udostępnij klientom własny portal.",
+    "da": "Automatisér driften af dit rengøringsfirma i Storbritannien med CleanMa. Administrér vagtplaner og teams, følg GPS-indtjekninger, automatisér betalinger, og giv kunderne deres egen portal.",
+    "it": "Automatizza la gestione della tua impresa di pulizie nel Regno Unito con CleanMa. Organizza turni e squadre, monitora le presenze tramite GPS, automatizza i pagamenti e offri ai clienti un portale dedicato."
+  },
+  "Menu Open": {
+    "fr": "Ouvrir le menu",
+    "de": "Menü öffnen",
+    "es": "Abrir menú",
+    "nl": "Menu openen",
+    "pl": "Otwórz menu",
+    "da": "Åbn menu",
+    "it": "Apri menu"
+  },
+  "Menu Close": {
+    "fr": "Fermer le menu",
+    "de": "Menü schließen",
+    "es": "Cerrar menú",
+    "nl": "Menu sluiten",
+    "pl": "Zamknij menu",
+    "da": "Luk menu",
+    "it": "Chiudi menu"
+  },
+  "Page not found": {
+    "fr": "Page introuvable",
+    "de": "Seite nicht gefunden",
+    "es": "Página no encontrada",
+    "nl": "Pagina niet gevonden",
+    "pl": "Nie znaleziono strony",
+    "da": "Siden blev ikke fundet",
+    "it": "Pagina non trovata"
+  },
+  "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.": {
+    "fr": "La page que vous recherchez a peut-être été supprimée ou renommée, ou elle est temporairement indisponible.",
+    "de": "Die gesuchte Seite wurde möglicherweise entfernt oder umbenannt oder ist vorübergehend nicht verfügbar.",
+    "es": "Es posible que la página que buscas se haya eliminado, haya cambiado de nombre o no esté disponible temporalmente.",
+    "nl": "De pagina die je zoekt, is mogelijk verwijderd, heeft een andere naam gekregen of is tijdelijk niet beschikbaar.",
+    "pl": "Strona, której szukasz, mogła zostać usunięta, zmienić nazwę albo być chwilowo niedostępna.",
+    "da": "Siden, du leder efter, kan være blevet fjernet, have skiftet navn eller være midlertidigt utilgængelig.",
+    "it": "La pagina che cerchi potrebbe essere stata rimossa, rinominata o essere temporaneamente non disponibile."
+  },
+  "Back to home": {
+    "fr": "Retour à l’accueil",
+    "de": "Zur Startseite",
+    "es": "Volver al inicio",
+    "nl": "Terug naar de startpagina",
+    "pl": "Wróć na stronę główną",
+    "da": "Tilbage til forsiden",
+    "it": "Torna alla pagina iniziale"
+  },
+  "FAQ": {
+    "fr": "FAQ",
+    "de": "Häufige Fragen",
+    "es": "Preguntas frecuentes",
+    "nl": "Veelgestelde vragen",
+    "pl": "Najczęstsze pytania",
+    "da": "Ofte stillede spørgsmål",
+    "it": "Domande frequenti"
+  },
+  "Cleaner Login": {
+    "fr": "Connexion du personnel de nettoyage",
+    "de": "Anmeldung für Reinigungskräfte",
+    "es": "Acceso para personal de limpieza",
+    "nl": "Inloggen voor schoonmakers",
+    "pl": "Logowanie dla personelu sprzątającego",
+    "da": "Login for rengøringspersonale",
+    "it": "Accesso addetti alle pulizie"
   }
 }
