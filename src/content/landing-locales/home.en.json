@@ -1,0 +1,1146 @@
+[
+  {
+    "id": 1,
+    "text": "Offer ends in"
+  },
+  {
+    "id": 2,
+    "text": "— lock in promotional pricing before it expires."
+  },
+  {
+    "id": 3,
+    "text": "Features"
+  },
+  {
+    "id": 4,
+    "text": "Plans"
+  },
+  {
+    "id": 5,
+    "text": "Frequently asked questions"
+  },
+  {
+    "id": 6,
+    "text": "View Demo"
+  },
+  {
+    "id": 7,
+    "text": "Login"
+  },
+  {
+    "id": 8,
+    "text": "Start Your 14-Day Free Trial"
+  },
+  {
+    "id": 9,
+    "text": "Country or region"
+  },
+  {
+    "id": 10,
+    "text": "United Kingdom (GBP)"
+  },
+  {
+    "id": 11,
+    "text": "United States (USD)"
+  },
+  {
+    "id": 12,
+    "text": "España (EUR)"
+  },
+  {
+    "id": 13,
+    "text": "Italia (EUR)"
+  },
+  {
+    "id": 14,
+    "text": "France (EUR)"
+  },
+  {
+    "id": 15,
+    "text": "Deutschland (EUR)"
+  },
+  {
+    "id": 16,
+    "text": "Polska (PLN)"
+  },
+  {
+    "id": 17,
+    "text": "Schweiz / Suisse / Svizzera (CHF)"
+  },
+  {
+    "id": 18,
+    "text": "Danmark (DKK)"
+  },
+  {
+    "id": 19,
+    "text": "Nederland (EUR)"
+  },
+  {
+    "id": 20,
+    "text": "The Complete Platform to"
+  },
+  {
+    "id": 21,
+    "text": "Manage and Grow Your Cleaning Business"
+  },
+  {
+    "id": 22,
+    "text": "Automate scheduling, track teams in real time with GPS, manage payments through Stripe and give your clients a dedicated portal — all in one platform."
+  },
+  {
+    "id": 23,
+    "text": "Your browser does not support the video tag."
+  },
+  {
+    "id": 24,
+    "text": "The challenges"
+  },
+  {
+    "id": 25,
+    "text": "Your business deserves"
+  },
+  {
+    "id": 26,
+    "text": "more control"
+  },
+  {
+    "id": 27,
+    "text": "Manage your cleaning business in one place and track every stage of your operation."
+  },
+  {
+    "id": 28,
+    "text": "Leave Manual Work and Spreadsheets Behind"
+  },
+  {
+    "id": 29,
+    "text": "Stop spending hours arranging schedules on paper or WhatsApp. Organise clients, addresses and appointments in seconds."
+  },
+  {
+    "id": 30,
+    "text": "Full Visibility in the Field"
+  },
+  {
+    "id": 31,
+    "text": "Know exactly when your team arrives and leaves each client with GPS check-ins and photographic evidence."
+  },
+  {
+    "id": 32,
+    "text": "Disconnected Tools"
+  },
+  {
+    "id": 33,
+    "text": "Stop switching between five different apps for chat, invoicing and payroll. CleanMa brings everything together."
+  },
+  {
+    "id": 34,
+    "text": "Everything you need to"
+  },
+  {
+    "id": 35,
+    "text": "manage and grow"
+  },
+  {
+    "id": 36,
+    "text": "Operations, teams, payments and clients in one platform."
+  },
+  {
+    "id": 37,
+    "text": "Operations & Smart Scheduling"
+  },
+  {
+    "id": 38,
+    "text": "A live dashboard, job statuses and team allocation."
+  },
+  {
+    "id": 39,
+    "text": "Live operations"
+  },
+  {
+    "id": 40,
+    "text": "Dedicated Cleaner App"
+  },
+  {
+    "id": 41,
+    "text": "Mobile schedules, GPS check-ins, manager chat and COSHH information."
+  },
+  {
+    "id": 42,
+    "text": "Connected teams"
+  },
+  {
+    "id": 43,
+    "text": "Payments & Billing"
+  },
+  {
+    "id": 44,
+    "text": "Automated Stripe/GoCardless payments with working-hour and bank holiday calculations."
+  },
+  {
+    "id": 45,
+    "text": "Client Portal & Compliance"
+  },
+  {
+    "id": 46,
+    "text": "Secure links, reports and inventory management."
+  },
+  {
+    "id": 47,
+    "text": "Dedicated access"
+  },
+  {
+    "id": 48,
+    "text": "GPS Check-ins & Photos"
+  },
+  {
+    "id": 49,
+    "text": "Track arrivals and departures at every client location with GPS check-ins and photographic evidence."
+  },
+  {
+    "id": 50,
+    "text": "Field visibility"
+  },
+  {
+    "id": 51,
+    "text": "Clients & Inventory"
+  },
+  {
+    "id": 52,
+    "text": "Bring clients, addresses and schedules together with your operational inventory."
+  },
+  {
+    "id": 53,
+    "text": "Everything in one place"
+  },
+  {
+    "id": 54,
+    "text": "From operations to growth"
+  },
+  {
+    "id": 55,
+    "text": "More control at every stage of your business"
+  },
+  {
+    "id": 56,
+    "text": "Discover where your team can save time and connect day-to-day field work with business results."
+  },
+  {
+    "id": 57,
+    "text": "How much time could your team save?"
+  },
+  {
+    "id": 58,
+    "text": "Estimate weekly time savings using your own assumptions."
+  },
+  {
+    "id": 59,
+    "text": "Team members"
+  },
+  {
+    "id": 60,
+    "text": "Minutes saved per person / week"
+  },
+  {
+    "id": 61,
+    "text": "Plan used in the estimate"
+  },
+  {
+    "id": 62,
+    "text": "Enter valid values within the indicated limits."
+  },
+  {
+    "id": 63,
+    "text": "Your estimate"
+  },
+  {
+    "id": 64,
+    "text": "potentially saved each week"
+  },
+  {
+    "id": 65,
+    "text": "Monthly value of time saved"
+  },
+  {
+    "id": 66,
+    "text": "Balance after your selected plan"
+  },
+  {
+    "id": 67,
+    "text": "Illustrative estimate. Results and reductions in expenses are not guaranteed."
+  },
+  {
+    "id": 68,
+    "text": "Try it for 14 days"
+  },
+  {
+    "id": 69,
+    "text": "How we calculate: people × minutes saved ÷ 60. We use 52 ÷ 12 weeks per month and multiply saved time by your hourly cost. The balance deducts the monthly plan price. Adjust the inputs to match your business."
+  },
+  {
+    "id": 70,
+    "text": "UK Postcode Management"
+  },
+  {
+    "id": 71,
+    "text": "Filter clients and locations by postcode to organise service areas, allocate jobs and plan work by area."
+  },
+  {
+    "id": 72,
+    "text": "Digital Checklists, GPS and Photos"
+  },
+  {
+    "id": 73,
+    "text": "Combine GPS check-ins, room-by-room checklists and photographic evidence. Record work in each room and track service completion."
+  },
+  {
+    "id": 74,
+    "text": "From check-in to room-by-room evidence."
+  },
+  {
+    "id": 75,
+    "text": "Dedicated Client Portal"
+  },
+  {
+    "id": 76,
+    "text": "Give clients a dedicated space to track services, view reports and share cleaning feedback."
+  },
+  {
+    "id": 77,
+    "text": "More transparency on every visit."
+  },
+  {
+    "id": 78,
+    "text": "Inventory and Supplies"
+  },
+  {
+    "id": 79,
+    "text": "Track cleaning products, materials and equipment to plan replenishment and keep teams supplied."
+  },
+  {
+    "id": 80,
+    "text": "Illustrative stock example"
+  },
+  {
+    "id": 81,
+    "text": "Microfibre cloths"
+  },
+  {
+    "id": 82,
+    "text": "24 units"
+  },
+  {
+    "id": 83,
+    "text": "Detergent"
+  },
+  {
+    "id": 84,
+    "text": "6 units"
+  },
+  {
+    "id": 85,
+    "text": "Payroll and UK Bank Holidays"
+  },
+  {
+    "id": 86,
+    "text": "Centralise automatic working-hour calculations and payroll management with support for UK bank holidays and your operational rules."
+  },
+  {
+    "id": 87,
+    "text": "Working hours and bank holidays in one workflow."
+  },
+  {
+    "id": 88,
+    "text": "COSHH and Field Safety"
+  },
+  {
+    "id": 89,
+    "text": "Organise COSHH information, incident records and safety reports to support compliance and your field teams."
+  },
+  {
+    "id": 90,
+    "text": "Supports compliance without replacing your business risk assessments."
+  },
+  {
+    "id": 91,
+    "text": "Profitability Reports by Client and Route"
+  },
+  {
+    "id": 92,
+    "text": "Track revenue, costs and margins in the admin dashboard to identify the clients and areas contributing most to your results."
+  },
+  {
+    "id": 93,
+    "text": "Illustrative report example"
+  },
+  {
+    "id": 94,
+    "text": "Revenue"
+  },
+  {
+    "id": 95,
+    "text": "Costs"
+  },
+  {
+    "id": 96,
+    "text": "Margin"
+  },
+  {
+    "id": 97,
+    "text": "Client / route: revenue − costs = margin."
+  },
+  {
+    "id": 98,
+    "text": "Free migration"
+  },
+  {
+    "id": 99,
+    "text": "Move on from spreadsheets with help getting started"
+  },
+  {
+    "id": 100,
+    "text": "Get help organising and migrating your spreadsheet data to CleanMa. Centralise operations and prepare your team for a new way of working."
+  },
+  {
+    "id": 101,
+    "text": "Get Help with Migration"
+  },
+  {
+    "id": 102,
+    "text": "The Cleaner App"
+  },
+  {
+    "id": 103,
+    "text": "A Built-In Mobile App for"
+  },
+  {
+    "id": 104,
+    "text": "Your Cleaning Crew"
+  },
+  {
+    "id": 105,
+    "text": "Equipped with everything your team needs to stay on schedule, communicate easily, and prove high-quality work in the field."
+  },
+  {
+    "id": 106,
+    "text": "GPS Check-in / Check-out"
+  },
+  {
+    "id": 107,
+    "text": "Real-time location tracking for accurate arrival and departure times."
+  },
+  {
+    "id": 108,
+    "text": "Clear Daily Schedules"
+  },
+  {
+    "id": 109,
+    "text": "Cleaners view their assigned jobs, routes, and postcodes instantly on their phone."
+  },
+  {
+    "id": 110,
+    "text": "Photo Proof (Before & After)"
+  },
+  {
+    "id": 111,
+    "text": "Upload photos of completed tasks to guarantee quality and prevent disputes."
+  },
+  {
+    "id": 112,
+    "text": "Direct In-App Chat"
+  },
+  {
+    "id": 113,
+    "text": "Say goodbye to messy WhatsApp groups. Keep all work communication in one place."
+  },
+  {
+    "id": 114,
+    "text": "Safety & COSHH Access"
+  },
+  {
+    "id": 115,
+    "text": "Quick access to product safety guidelines and company documents on the go."
+  },
+  {
+    "id": 116,
+    "text": "Everything connected"
+  },
+  {
+    "id": 117,
+    "text": "Your operation in"
+  },
+  {
+    "id": 118,
+    "text": "one platform"
+  },
+  {
+    "id": 119,
+    "text": "Bring payments, teams and client information together with CleanMa."
+  },
+  {
+    "id": 120,
+    "text": "Automated payments and billing"
+  },
+  {
+    "id": 121,
+    "text": "Billing integrated with operations"
+  },
+  {
+    "id": 122,
+    "text": "On-site check-in and check-out"
+  },
+  {
+    "id": 123,
+    "text": "Manager chat"
+  },
+  {
+    "id": 124,
+    "text": "Team communication"
+  },
+  {
+    "id": 125,
+    "text": "Information in the cleaner app"
+  },
+  {
+    "id": 126,
+    "text": "Client Portal"
+  },
+  {
+    "id": 127,
+    "text": "Secure links and reports"
+  },
+  {
+    "id": 128,
+    "text": "Plans for"
+  },
+  {
+    "id": 129,
+    "text": "every stage of your business"
+  },
+  {
+    "id": 130,
+    "text": "Try it free for 14 days. No card required and no commitment."
+  },
+  {
+    "id": 131,
+    "text": "Monthly"
+  },
+  {
+    "id": 132,
+    "text": "Annual"
+  },
+  {
+    "id": 133,
+    "text": "Estimated local equivalent. Checkout charges in GBP. Your bank’s final conversion may differ."
+  },
+  {
+    "id": 134,
+    "text": "now"
+  },
+  {
+    "id": 135,
+    "text": "/ month"
+  },
+  {
+    "id": 136,
+    "text": "For small cleaning businesses getting started."
+  },
+  {
+    "id": 137,
+    "text": "Up to 5 staff members"
+  },
+  {
+    "id": 138,
+    "text": "Smart job scheduling & calendar dispatch"
+  },
+  {
+    "id": 139,
+    "text": "Client & cleaner mobile apps (iOS & Android)"
+  },
+  {
+    "id": 140,
+    "text": "Real-time GPS clock-in & check-out"
+  },
+  {
+    "id": 141,
+    "text": "Automated email notifications & history"
+  },
+  {
+    "id": 142,
+    "text": "Basic financial & hours reporting"
+  },
+  {
+    "id": 143,
+    "text": "For growing cleaning teams."
+  },
+  {
+    "id": 144,
+    "text": "Up to 12 staff members"
+  },
+  {
+    "id": 145,
+    "text": "Everything in Starter, plus:"
+  },
+  {
+    "id": 146,
+    "text": "Instant payments via QR Code technology"
+  },
+  {
+    "id": 147,
+    "text": "Live job issue reporting with photo proof"
+  },
+  {
+    "id": 148,
+    "text": "Smart inventory & cleaning materials tracker"
+  },
+  {
+    "id": 149,
+    "text": "Built-in team chat & time-off management"
+  },
+  {
+    "id": 150,
+    "text": "Priority support & faster sync times"
+  },
+  {
+    "id": 151,
+    "text": "For teams managing multiple locations."
+  },
+  {
+    "id": 152,
+    "text": "Up to 20 staff members"
+  },
+  {
+    "id": 153,
+    "text": "Everything in Starter & Growth, plus:"
+  },
+  {
+    "id": 154,
+    "text": "Multi-location branch & team management"
+  },
+  {
+    "id": 155,
+    "text": "Advanced digital cleaning checklists & quality audits"
+  },
+  {
+    "id": 156,
+    "text": "Comprehensive revenue & payroll analytics"
+  },
+  {
+    "id": 157,
+    "text": "Custom workflow automations"
+  },
+  {
+    "id": 158,
+    "text": "Dedicated VIP account manager"
+  },
+  {
+    "id": 159,
+    "text": "Optional extras"
+  },
+  {
+    "id": 160,
+    "text": "Add what"
+  },
+  {
+    "id": 161,
+    "text": "your business needs"
+  },
+  {
+    "id": 162,
+    "text": "A better website, a portal that looks like yours, and tools for a growing cleaning business. Separate from your CleanMa subscription."
+  },
+  {
+    "id": 163,
+    "text": "Website Design & Refresh"
+  },
+  {
+    "id": 164,
+    "text": "Give your cleaning business a modern, mobile-friendly site that makes it easy to see what you clean, where you work and how to request a quote."
+  },
+  {
+    "id": 165,
+    "text": "Tell us how you’d like your site to look. Share your logo, colours, example sites and any changes or animations you have in mind. We’ll design around your brief and agree what’s included before we start."
+  },
+  {
+    "id": 166,
+    "text": "Refresh an existing site"
+  },
+  {
+    "id": 167,
+    "text": "Build a new site"
+  },
+  {
+    "id": 168,
+    "text": "One-off project prices. We agree the scope and final quote before work starts. Hosting and domain renewals are separate, if needed."
+  },
+  {
+    "id": 169,
+    "text": "Request a website quote"
+  },
+  {
+    "id": 170,
+    "text": "YOUR CLEANING BUSINESS"
+  },
+  {
+    "id": 171,
+    "text": "Make a great first impression."
+  },
+  {
+    "id": 172,
+    "text": "Request a quote"
+  },
+  {
+    "id": 173,
+    "text": "Branded Client Portal"
+  },
+  {
+    "id": 174,
+    "text": "Interested in a client portal with your logo and colours? Give customers a familiar place to check upcoming visits and see what's been done."
+  },
+  {
+    "id": 175,
+    "text": "Register interest"
+  },
+  {
+    "id": 176,
+    "text": "Advanced Multi-branch & Team Management"
+  },
+  {
+    "id": 177,
+    "text": "For branches that need their own manager permissions and schedules, with one overview across teams. This is separate from the existing multi-location tools in Scale."
+  },
+  {
+    "id": 178,
+    "text": "/ month per additional branch"
+  },
+  {
+    "id": 179,
+    "text": "Custom Reporting"
+  },
+  {
+    "id": 180,
+    "text": "Tell us what you need by emailing our contact address. We’ll prepare a detailed, accurate report using the relevant data you provide or make available in CleanMa, and send it back by email."
+  },
+  {
+    "id": 181,
+    "text": "per report · one-off"
+  },
+  {
+    "id": 182,
+    "text": "Request a report"
+  },
+  {
+    "id": 183,
+    "text": "Get in touch about an extra"
+  },
+  {
+    "id": 184,
+    "text": "Copy our address and tell us what you’re interested in. There’s no payment to register interest or request a quote."
+  },
+  {
+    "id": 185,
+    "text": "Contact email"
+  },
+  {
+    "id": 186,
+    "text": "Copy email"
+  },
+  {
+    "id": 187,
+    "text": "In practice"
+  },
+  {
+    "id": 188,
+    "text": "CleanMa in"
+  },
+  {
+    "id": 189,
+    "text": "everyday work"
+  },
+  {
+    "id": 190,
+    "text": "Active Cleaning Businesses"
+  },
+  {
+    "id": 191,
+    "text": "Average Rating by UK Owners"
+  },
+  {
+    "id": 192,
+    "text": "Secure Platform & Encrypted Data"
+  },
+  {
+    "id": 193,
+    "text": "3-Business-Day"
+  },
+  {
+    "id": 194,
+    "text": "Refund Guarantee"
+  },
+  {
+    "id": 195,
+    "text": "Marcus Vance"
+  },
+  {
+    "id": 196,
+    "text": "We switched our entire team from WhatsApp to CleanMa. The GPS check-in alone saved us hours of arguments over arrival times."
+  },
+  {
+    "id": 197,
+    "text": "Sarah Jenkins"
+  },
+  {
+    "id": 198,
+    "text": "Managing 15 cleaners used to be a nightmare. Now I see live status updates right on my dashboard while drinking my morning coffee."
+  },
+  {
+    "id": 199,
+    "text": "Liam O'Connor"
+  },
+  {
+    "id": 200,
+    "text": "The Stripe integration and automated invoicing cut our admin time down by 80%. Incredible software."
+  },
+  {
+    "id": 201,
+    "text": "Chloe Henderson"
+  },
+  {
+    "id": 202,
+    "text": "Our cleaners actually love the mobile app. It's super intuitive and they always know their postcodes for the day."
+  },
+  {
+    "id": 203,
+    "text": "David Miller"
+  },
+  {
+    "id": 204,
+    "text": "Best investment we've made this year. The client portal gave our corporate clients total peace of mind."
+  },
+  {
+    "id": 205,
+    "text": "Emma Watson"
+  },
+  {
+    "id": 206,
+    "text": "The COSHH compliance feature and payroll tracker saved us during our last audit. Highly recommended!"
+  },
+  {
+    "id": 207,
+    "text": "Oliver Smith"
+  },
+  {
+    "id": 208,
+    "text": "Customer support is top-notch and the app never crashes. Setup took less than an hour."
+  },
+  {
+    "id": 209,
+    "text": "Jessica Taylor"
+  },
+  {
+    "id": 210,
+    "text": "Photo proofs before and after jobs completely eliminated customer disputes. A game changer."
+  },
+  {
+    "id": 211,
+    "text": "Ryan Davies"
+  },
+  {
+    "id": 212,
+    "text": "The bank holiday calculation feature for UK payroll is a lifesaver. Pure genius."
+  },
+  {
+    "id": 213,
+    "text": "Sophie Clarke"
+  },
+  {
+    "id": 214,
+    "text": "CleanMa makes us look like a multi-million dollar corporation to our residential clients."
+  },
+  {
+    "id": 215,
+    "text": "Daniel Wright"
+  },
+  {
+    "id": 216,
+    "text": "Transitioning from paper rotas to digital scheduling was smooth thanks to their setup guide."
+  },
+  {
+    "id": 217,
+    "text": "Hannah Moore"
+  },
+  {
+    "id": 218,
+    "text": "Transparent pricing, amazing features, and the live status map is just addictive to watch."
+  },
+  {
+    "id": 219,
+    "text": "Frequently asked"
+  },
+  {
+    "id": 220,
+    "text": "questions"
+  },
+  {
+    "id": 221,
+    "text": "How do my cleaners access the mobile app?"
+  },
+  {
+    "id": 222,
+    "text": "They receive secure login credentials via SMS or email to download the dedicated CleanMa app, where they can view schedules and check-in."
+  },
+  {
+    "id": 223,
+    "text": "Do I need a credit card to start the 14-day free trial?"
+  },
+  {
+    "id": 224,
+    "text": "No credit card is required. You get full access to all features instantly for 14 days with zero obligation."
+  },
+  {
+    "id": 225,
+    "text": "Is CleanMa built specifically for the UK market?"
+  },
+  {
+    "id": 226,
+    "text": "How does the GPS check-in work for field staff?"
+  },
+  {
+    "id": 227,
+    "text": "When cleaners arrive at the client's location, they tap \"Check-In\" on their app, which logs their exact arrival time and location for verification."
+  },
+  {
+    "id": 228,
+    "text": "Can my clients track their cleaning services?"
+  },
+  {
+    "id": 229,
+    "text": "Absolutely. Clients receive a secure portal link to view upcoming schedules, service history, and rate completed cleanings."
+  },
+  {
+    "id": 230,
+    "text": "What payment gateways are integrated with CleanMa?"
+  },
+  {
+    "id": 231,
+    "text": "We integrate seamlessly with Stripe and GoCardless for automated recurring billing and direct debit collections."
+  },
+  {
+    "id": 232,
+    "text": "How secure is my company and client data?"
+  },
+  {
+    "id": 233,
+    "text": "All data is encrypted in transit and at rest using enterprise-grade Supabase infrastructure with 99.9% uptime reliability."
+  },
+  {
+    "id": 234,
+    "text": "What is your refund policy if I cancel my subscription?"
+  },
+  {
+    "id": 235,
+    "text": "We offer a hassle-free money-back guarantee with any eligible refunds processed back to your account within 3 business days."
+  },
+  {
+    "id": 236,
+    "text": "Can I manage inventory and cleaning supplies through the platform?"
+  },
+  {
+    "id": 237,
+    "text": "Yes, the system includes an inventory tracker that alerts you when stock levels for cleaning products run low."
+  },
+  {
+    "id": 238,
+    "text": "How do I migrate my existing customer list into CleanMa?"
+  },
+  {
+    "id": 239,
+    "text": "You can easily import your client spreadsheets via CSV, or our support team can assist you with a seamless data migration."
+  },
+  {
+    "id": 240,
+    "text": "14 days free — No credit card required"
+  },
+  {
+    "id": 241,
+    "text": "Ready to automate and grow"
+  },
+  {
+    "id": 242,
+    "text": "your cleaning business?"
+  },
+  {
+    "id": 243,
+    "text": "Bring your operations together with CleanMa and try it free for 14 days, with no commitment."
+  },
+  {
+    "id": 244,
+    "text": "Create My Free Account"
+  },
+  {
+    "id": 245,
+    "text": "Cleaning business tips & offers"
+  },
+  {
+    "id": 246,
+    "text": "Subscribe"
+  },
+  {
+    "id": 247,
+    "text": "Website"
+  },
+  {
+    "id": 248,
+    "text": "I agree to receive CleanMa tips and offers. I can unsubscribe at any time."
+  },
+  {
+    "id": 249,
+    "text": "Support"
+  },
+  {
+    "id": 250,
+    "text": "User Guides"
+  },
+  {
+    "id": 251,
+    "text": "Support Center"
+  },
+  {
+    "id": 252,
+    "text": "Getting Started"
+  },
+  {
+    "id": 253,
+    "text": "Data Migration"
+  },
+  {
+    "id": 254,
+    "text": "Company"
+  },
+  {
+    "id": 255,
+    "text": "About Us"
+  },
+  {
+    "id": 256,
+    "text": "Terms of Service"
+  },
+  {
+    "id": 257,
+    "text": "Privacy Policy"
+  },
+  {
+    "id": 258,
+    "text": "Start Free Trial"
+  },
+  {
+    "id": 259,
+    "text": "Pricing"
+  },
+  {
+    "id": 260,
+    "text": "© 2026 CleanMa. All rights reserved."
+  },
+  {
+    "id": 261,
+    "text": "Cookie settings"
+  },
+  {
+    "id": 262,
+    "text": "We use cookies to ensure you get the best experience on our website."
+  },
+  {
+    "id": 263,
+    "text": "Accept All"
+  },
+  {
+    "id": 264,
+    "text": "Manage Settings"
+  },
+  {
+    "id": 265,
+    "text": "Choose which optional cookies you allow. You can change your preferences using Cookie settings in the footer."
+  },
+  {
+    "id": 266,
+    "text": "Essential"
+  },
+  {
+    "id": 267,
+    "text": "Required for core functionality and to remember your preferences."
+  },
+  {
+    "id": 268,
+    "text": "Analytics"
+  },
+  {
+    "id": 269,
+    "text": "Allow optional measurement of how the website is used."
+  },
+  {
+    "id": 270,
+    "text": "Marketing"
+  },
+  {
+    "id": 271,
+    "text": "Allow optional marketing cookies and campaign measurement."
+  },
+  {
+    "id": 272,
+    "text": "Optional analytics and marketing tracking are not currently enabled on this landing page."
+  },
+  {
+    "id": 273,
+    "text": "Save Preferences"
+  },
+  {
+    "id": 274,
+    "text": "Reject Optional"
+  },
+  {
+    "id": 275,
+    "text": "Unmute video"
+  },
+  {
+    "id": 276,
+    "text": "Example postcode areas"
+  },
+  {
+    "id": 277,
+    "text": "Billing period"
+  },
+  {
+    "id": 278,
+    "text": "Register interest: Branded Client Portal"
+  },
+  {
+    "id": 279,
+    "text": "Register interest: Advanced Multi-branch & Team Management"
+  },
+  {
+    "id": 280,
+    "text": "Request a report: Custom Reporting"
+  },
+  {
+    "id": 281,
+    "text": "CleanMa at a glance"
+  },
+  {
+    "id": 282,
+    "text": "5 out of 5 stars"
+  },
+  {
+    "id": 283,
+    "text": "Your business email"
+  },
+  {
+    "id": 284,
+    "text": "Cookie preferences"
+  },
+  {
+    "id": 285,
+    "text": "Close cookie settings"
+  },
+  {
+    "id": 286,
+    "text": "Essential cookies always enabled"
+  }
+]

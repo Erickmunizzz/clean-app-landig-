@@ -1,4 +1,73 @@
 ---
 import html from "./Pricing.html?raw";
+const note = '<p id="market-pricing-disclaimer" class="market-pricing-disclaimer mx-auto text-center" hidden>Estimated local equivalent. Checkout charges in GBP. Your bank’s final conversion may differ.</p>';
+const regionalHtml = html.replace('<div class="row g-4 align-items-start rv">', `${note}<div class="row g-4 align-items-start rv">`);
 ---
-<Fragment set:html={html} />
+<Fragment set:html={regionalHtml} />
+
+<script>
+  import { getPriceReference } from "@/lib/market-localisation.mjs";
+
+  const pricing = document.querySelector("#pricing");
+  const root = document.documentElement;
+  const localPriceNodes = new WeakMap<Element, HTMLSpanElement>();
+  const localPeriods: Record<string, readonly [string, string]> = {
+    es: ["/ mes", "/ año"], it: ["/ mese", "/ anno"], fr: ["/ mois", "/ an"],
+    de: ["/ Monat", "/ Jahr"], pl: ["/ mies.", "/ rok"], da: ["/ måned", "/ år"],
+    nl: ["/ maand", "/ jaar"], en: ["/ month", "/ year"],
+  };
+
+  function renderRegionalPrices() {
+    if (!pricing) return;
+    const market = root.dataset.market;
+    const billing = pricing.querySelector('[data-billing="year"]')?.getAttribute("aria-pressed") === "true";
+    const notice = pricing.querySelector<HTMLElement>("#market-pricing-disclaimer");
+    pricing.classList.toggle("market-price-active", Boolean(market && market !== "GB"));
+    if (notice) notice.hidden = !pricing.classList.contains("market-price-active");
+
+    for (const card of pricing.querySelectorAll(".pcard")) {
+      const price = card.querySelector<HTMLElement>(".pv");
+      if (!price?.parentElement) continue;
+      const pence = Number(billing ? price.dataset.yCents : price.dataset.mCents);
+      if (!Number.isSafeInteger(pence) || pence < 0) continue;
+      const ref = getPriceReference(pence, market);
+      let span = localPriceNodes.get(card);
+      if (!span) {
+        span = document.createElement("span");
+        span.className = "market-local-price";
+        span.setAttribute("aria-live", "polite");
+        price.parentElement.append(span);
+        localPriceNodes.set(card, span);
+      }
+
+      span.hidden = !ref.approximate;
+      if (ref.approximate) span.textContent = ref.formatted;
+      const period = card.querySelector(".pper");
+      const language = document.documentElement.lang.split("-")[0];
+      const label = localPeriods[language]?.[billing ? 1 : 0];
+      if (period && label) period.textContent = label;
+    }
+  }
+
+  document.addEventListener("cleanma:market-change", renderRegionalPrices);
+  document.addEventListener("cleanma:home-language-change", renderRegionalPrices);
+  pricing?.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("[data-billing]")) renderRegionalPrices();
+  });
+  renderRegionalPrices();
+</script>
+
+<style is:global>
+  #pricing .market-pricing-disclaimer {
+    max-width: 37rem;
+    color: var(--tx2);
+    font-size: .9rem;
+    margin: -.35rem auto 1rem;
+  }
+  #pricing.market-price-active .pamt > sup,
+  #pricing.market-price-active .pamt > .pv,
+  #pricing.market-price-active .pcard .cma-old-price,
+  #pricing.market-price-active .pcard .cma-annual-detail,
+  #pricing .market-local-price[hidden],
+  #pricing .market-pricing-disclaimer[hidden] { display: none !important; }
+</style>

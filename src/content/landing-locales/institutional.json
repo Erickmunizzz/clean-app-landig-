@@ -1,0 +1,457 @@
+{
+  "Discover CleanMa and our mission to empower cleaning business owners with connected technology.": {
+    "it": "Scopri CleanMa e la nostra missione: offrire alle imprese di pulizie strumenti digitali integrati per gestire meglio il proprio lavoro.",
+    "pl": "Poznaj CleanMa i naszą misję: wspieranie właścicieli firm sprzątających za pomocą spójnych narzędzi cyfrowych.",
+    "da": "Lær CleanMa at kende og læs om vores mål: at støtte ejere af rengøringsvirksomheder med sammenhængende teknologi.",
+    "nl": "Ontdek CleanMa en onze missie om eigenaren van schoonmaakbedrijven te helpen met technologie die hun werk samenbrengt.",
+    "es": "Descubre CleanMa y nuestra misión: ayudar a quienes dirigen empresas de limpieza con tecnología que conecta su trabajo.",
+    "fr": "Découvrez CleanMa et notre mission : donner aux dirigeants d’entreprises de nettoyage les moyens d’agir grâce à des outils connectés.",
+    "de": "Lernen Sie CleanMa und unsere Mission kennen: Reinigungsunternehmen mit vernetzten Werkzeugen zu unterstützen."
+  },
+  "Our story": {
+    "it": "La nostra storia",
+    "pl": "Nasza historia",
+    "da": "Vores historie",
+    "nl": "Ons verhaal",
+    "es": "Nuestra historia",
+    "fr": "Notre histoire",
+    "de": "Unsere Geschichte"
+  },
+  "Built for the people": {
+    "it": "Pensato per chi",
+    "pl": "Stworzone z myślą o ludziach,",
+    "da": "Skabt til menneskene",
+    "nl": "Helemaal gericht op de mensen",
+    "es": "Creado para las personas",
+    "fr": "Conçu pour celles et ceux qui",
+    "de": "Entwickelt für die Menschen"
+  },
+  "behind every clean": {
+    "it": "rende possibile ogni pulizia",
+    "pl": "którzy stoją za każdym sprzątaniem",
+    "da": "bag hver eneste rengøring",
+    "nl": "achter elke schoonmaakbeurt",
+    "es": "que hacen posible cada limpieza",
+    "fr": "réalisent chaque intervention",
+    "de": "hinter jedem Reinigungseinsatz"
+  },
+  "CleanMa brings the daily work of running a cleaning business into one clear, connected workspace.": {
+    "it": "CleanMa riunisce le attività quotidiane di un’impresa di pulizie in un unico spazio di lavoro chiaro e integrato.",
+    "pl": "CleanMa porządkuje codzienną pracę firmy sprzątającej w jednym przejrzystym i spójnym miejscu.",
+    "da": "CleanMa samler den daglige drift af din rengøringsvirksomhed i ét overskueligt, sammenhængende arbejdsområde.",
+    "nl": "CleanMa brengt het dagelijkse beheer van een schoonmaakbedrijf samen in één overzichtelijke werkruimte.",
+    "es": "CleanMa reúne las tareas diarias de gestión de una empresa de limpieza en un único espacio de trabajo, claro y conectado.",
+    "fr": "CleanMa centralise la gestion quotidienne d’une entreprise de nettoyage dans un espace de travail clair et connecté.",
+    "de": "CleanMa bündelt die tägliche Arbeit eines Reinigungsbetriebs in einem übersichtlichen, vernetzten Arbeitsbereich."
+  },
+  "Less administration. More room to grow.": {
+    "it": "Meno burocrazia. Più spazio per crescere.",
+    "pl": "Mniej administracji. Więcej możliwości rozwoju.",
+    "da": "Mindre administration. Mere plads til vækst.",
+    "nl": "Minder administratie. Meer ruimte om te groeien.",
+    "es": "Menos administración. Más margen para crecer.",
+    "fr": "Moins d’administration. Plus de place pour vous développer.",
+    "de": "Weniger Verwaltung. Mehr Raum für Wachstum."
+  },
+  "Running a cleaning business means looking after clients, coordinating people and keeping standards high across every location. When that work is spread across spreadsheets, paper rotas and message threads, it becomes harder to see the whole picture.": {
+    "it": "Gestire un’impresa di pulizie significa seguire i clienti, coordinare il personale e mantenere standard elevati in ogni sede. Quando il lavoro è diviso tra fogli di calcolo, turni su carta e conversazioni nei messaggi, diventa più difficile avere un quadro d’insieme.",
+    "pl": "Prowadzenie firmy sprzątającej oznacza dbanie o klientów, koordynowanie pracy zespołu i utrzymywanie wysokich standardów w każdej lokalizacji. Gdy te zadania są rozproszone między arkuszami, papierowymi grafikami i wątkami wiadomości, trudniej zobaczyć pełny obraz sytuacji.",
+    "da": "At drive en rengøringsvirksomhed handler om at tage sig af kunderne, koordinere medarbejderne og holde standarden høj på alle adresser. Når arbejdet er spredt over regneark, vagtplaner på papir og beskedtråde, er det sværere at bevare overblikket.",
+    "nl": "Een schoonmaakbedrijf runnen betekent klanten helpen, medewerkers aansturen en op elke locatie een hoge kwaliteit behouden. Als dat werk is verspreid over spreadsheets, papieren roosters en berichten, wordt het lastiger om het overzicht te bewaren.",
+    "es": "Gestionar una empresa de limpieza implica atender a los clientes, coordinar al personal y mantener un nivel de calidad alto en todas las ubicaciones. Cuando el trabajo se reparte entre hojas de cálculo, turnos en papel y conversaciones de mensajería, cuesta más tener una visión de conjunto.",
+    "fr": "Diriger une entreprise de nettoyage, c’est s’occuper des clients, coordonner les équipes et maintenir un niveau de qualité élevé sur chaque site. Lorsque ces tâches sont réparties entre tableurs, plannings papier et fils de discussion, il devient difficile d’avoir une vue d’ensemble.",
+    "de": "Ein Reinigungsunternehmen zu führen bedeutet, Kunden zu betreuen, Teams zu koordinieren und an jedem Standort hohe Standards einzuhalten. Wenn diese Arbeit auf Tabellen, Papierpläne und Nachrichtenverläufe verteilt ist, geht der Überblick leicht verloren."
+  },
+  "CleanMa is built around a simple idea: give cleaning business owners practical technology that helps them organise operations, support their crews and make informed decisions.": {
+    "it": "CleanMa nasce da un’idea semplice: offrire a chi gestisce un’impresa di pulizie strumenti pratici per organizzare le attività, aiutare le squadre e prendere decisioni informate.",
+    "pl": "CleanMa powstało wokół prostego pomysłu: dać właścicielom firm sprzątających praktyczne narzędzie do organizowania pracy, wspierania zespołów i podejmowania świadomych decyzji.",
+    "da": "CleanMa bygger på en enkel idé: Ejere af rengøringsvirksomheder skal have praktisk teknologi til at organisere driften, støtte deres teams og træffe velinformerede beslutninger.",
+    "nl": "CleanMa is gebaseerd op een eenvoudig idee: geef eigenaren van schoonmaakbedrijven praktische technologie om het werk te organiseren, hun teams te ondersteunen en weloverwogen beslissingen te nemen.",
+    "es": "CleanMa parte de una idea sencilla: ofrecer a quienes dirigen empresas de limpieza tecnología práctica para organizar el trabajo, ayudar a sus equipos y tomar decisiones informadas.",
+    "fr": "CleanMa repose sur une idée simple : fournir aux responsables d’entreprises de nettoyage des outils pratiques pour organiser leur activité, accompagner leurs équipes et prendre des décisions éclairées.",
+    "de": "Hinter CleanMa steht eine einfache Idee: Reinigungsbetrieben praktische Technik an die Hand zu geben, damit sie Abläufe organisieren, ihre Teams unterstützen und fundierte Entscheidungen treffen können."
+  },
+  "One platform, connected teams": {
+    "it": "Un’unica piattaforma, squadre sempre in contatto",
+    "pl": "Jedna platforma, zespoły w kontakcie",
+    "da": "Én platform, teams i kontakt",
+    "nl": "Eén platform, verbonden teams",
+    "es": "Una plataforma, equipos conectados",
+    "fr": "Une plateforme, des équipes connectées",
+    "de": "Eine Plattform, vernetzte Teams"
+  },
+  "From scheduling and GPS check-ins to job records and client information, our focus is helping office and field teams stay connected. Clear information gives owners more time to build relationships and develop their business.": {
+    "it": "Dalla pianificazione e dalla registrazione degli arrivi via GPS allo storico degli interventi e ai dati dei clienti, aiutiamo chi lavora in ufficio e chi opera sul campo a restare in contatto. Con informazioni chiare, chi gestisce l’impresa ha più tempo per coltivare le relazioni e far crescere l’attività.",
+    "pl": "Od grafików i rejestracji przybycia z GPS po historię zleceń i dane klientów — pomagamy zespołom biurowym i terenowym pozostać w kontakcie. Przejrzyste informacje dają właścicielom więcej czasu na budowanie relacji i rozwijanie firmy.",
+    "da": "Fra planlægning og GPS-indtjekning til opgavehistorik og kundeoplysninger hjælper vi kontoret og medarbejderne ude hos kunderne med at holde kontakten. Klare oplysninger giver ejerne mere tid til at opbygge relationer og udvikle virksomheden.",
+    "nl": "Van roosters en gps-registratie tot opdrachtgegevens en klantinformatie: we helpen kantoorteams en medewerkers op locatie om in contact te blijven. Heldere informatie geeft ondernemers meer tijd om relaties op te bouwen en hun bedrijf verder te ontwikkelen.",
+    "es": "Desde la planificación y los registros de entrada por GPS hasta el historial de trabajos y la información de los clientes, nuestro objetivo es mantener conectados a los equipos de oficina y de campo. Disponer de información clara deja a los propietarios más tiempo para afianzar relaciones y desarrollar su negocio.",
+    "fr": "Des plannings et du pointage GPS aux comptes rendus d’intervention et aux données clients, notre priorité est de relier les équipes du bureau et du terrain. Des informations claires donnent aux dirigeants plus de temps pour tisser des liens et développer leur entreprise.",
+    "de": "Von der Einsatzplanung und GPS-Zeiterfassung bis zur Auftragsdokumentation und zu Kundendaten: Wir wollen, dass Büro und Außendienst miteinander verbunden bleiben. Klare Informationen geben der Betriebsleitung mehr Zeit für Kundenbeziehungen und die Weiterentwicklung des Unternehmens."
+  },
+  "Designed with UK operations in mind": {
+    "it": "Progettato pensando a chi opera nel Regno Unito",
+    "pl": "Z myślą o firmach działających w Wielkiej Brytanii",
+    "da": "Udviklet med britiske virksomheder i tankerne",
+    "nl": "Ontworpen voor de Britse praktijk",
+    "es": "Diseñado pensando en el trabajo en el Reino Unido",
+    "fr": "Conçu pour les entreprises qui opèrent au Royaume-Uni",
+    "de": "Auf Betriebe im Vereinigten Königreich ausgelegt"
+  },
+  "UK postcodes, pounds sterling and the realities of managing cleaning crews shape the CleanMa experience. We aim to make day-to-day work easier to understand, easier to coordinate and easier to scale.": {
+    "it": "I codici postali britannici, la sterlina e le esigenze concrete di chi gestisce squadre di pulizia orientano lo sviluppo di CleanMa. Vogliamo rendere il lavoro quotidiano più facile da seguire, da coordinare e da ampliare man mano che l’impresa cresce.",
+    "pl": "Brytyjskie kody pocztowe, funty szterlingi oraz realia zarządzania zespołami sprzątającymi wpływają na sposób działania CleanMa. Chcemy, by codzienna praca była bardziej przejrzysta, łatwiejsza do koordynowania i prostsza do skalowania.",
+    "da": "Britiske postnumre, britiske pund og det praktiske arbejde med at lede rengøringsteams former CleanMa. Målet er at gøre hverdagen lettere at overskue og koordinere, også når virksomheden vokser.",
+    "nl": "Britse postcodes, Britse ponden en de dagelijkse praktijk van het aansturen van schoonmaakteams staan centraal in CleanMa. We willen het dagelijkse werk overzichtelijker maken, de afstemming vereenvoudigen en groei gemakkelijker maken.",
+    "es": "Los códigos postales británicos, las libras esterlinas y el día a día de quienes gestionan equipos de limpieza han dado forma a CleanMa. Queremos que el trabajo diario sea más fácil de entender, de coordinar y de ampliar a medida que crece el negocio.",
+    "fr": "Les codes postaux britanniques, la livre sterling et les réalités de la gestion des équipes de nettoyage façonnent l’expérience CleanMa. Notre objectif est de simplifier le suivi, la coordination et le développement de votre activité au quotidien.",
+    "de": "Britische Postleitzahlen, Pfund Sterling und der Alltag von Reinigungsteams prägen CleanMa. Unser Ziel ist es, die tägliche Arbeit übersichtlicher und leichter koordinierbar zu machen und Ihr Wachstum zu erleichtern."
+  },
+  "Start Free Trial": {
+    "it": "Inizia la prova gratuita",
+    "fr": "Démarrer l’essai gratuit",
+    "de": "Kostenlosen Test starten"
+  },
+  "Get Migration Help": {
+    "it": "Chiedi aiuto per la migrazione",
+    "pl": "Uzyskaj pomoc w migracji",
+    "da": "Få hjælp til migrering",
+    "nl": "Krijg hulp bij de migratie",
+    "es": "Solicitar ayuda con la migración",
+    "fr": "Obtenir de l’aide pour la migration",
+    "de": "Hilfe bei der Migration erhalten"
+  },
+  "← Back to CleanMa": {
+    "it": "← Torna a CleanMa",
+    "pl": "← Wróć do CleanMa",
+    "da": "← Tilbage til CleanMa",
+    "nl": "← Terug naar CleanMa",
+    "es": "← Volver a CleanMa",
+    "fr": "← Retour à CleanMa",
+    "de": "← Zurück zu CleanMa"
+  },
+  "Request help importing your Excel or CSV client spreadsheets into CleanMa.": {
+    "it": "Chiedi aiuto per importare in CleanMa i dati dei clienti dai tuoi file Excel o CSV.",
+    "pl": "Poproś o pomoc w importowaniu danych klientów z arkuszy Excel lub CSV do CleanMa.",
+    "da": "Få hjælp til at importere dine kundedata fra Excel- eller CSV-regneark til CleanMa.",
+    "nl": "Vraag hulp bij het importeren van uw klantgegevens uit Excel- of csv-bestanden in CleanMa.",
+    "es": "Solicita ayuda para importar a CleanMa las hojas de cálculo de tus clientes en formato Excel o CSV.",
+    "fr": "Demandez de l’aide pour importer dans CleanMa vos fichiers clients Excel ou CSV.",
+    "de": "Holen Sie sich Hilfe beim Import Ihrer Excel- oder CSV-Kundentabellen in CleanMa."
+  },
+  "Data migration": {
+    "it": "Migrazione dei dati",
+    "pl": "Migracja danych",
+    "da": "Datamigrering",
+    "nl": "Gegevensmigratie",
+    "es": "Migración de datos",
+    "fr": "Migration des données",
+    "de": "Datenmigration"
+  },
+  "Move your spreadsheets": {
+    "it": "Trasferisci i tuoi fogli di calcolo",
+    "pl": "Przenieś swoje arkusze",
+    "da": "Flyt dine regneark",
+    "nl": "Zet uw spreadsheets over",
+    "es": "Lleva tus hojas de cálculo",
+    "fr": "Transférez vos tableurs",
+    "de": "Übertragen Sie Ihre Tabellen"
+  },
+  "into CleanMa": {
+    "it": "in CleanMa",
+    "pl": "do CleanMa",
+    "da": "til CleanMa",
+    "nl": "naar CleanMa",
+    "es": "a CleanMa",
+    "fr": "vers CleanMa",
+    "de": "in CleanMa"
+  },
+  "Tell our support team about your Excel or CSV files. We will help you plan the next steps for importing your client data.": {
+    "it": "Descrivi i tuoi file Excel o CSV al nostro team di assistenza. Ti aiuteremo a pianificare i prossimi passi per importare i dati dei tuoi clienti.",
+    "pl": "Opowiedz naszemu zespołowi pomocy o swoich plikach Excel lub CSV. Pomożemy zaplanować kolejne kroki importu danych klientów.",
+    "da": "Fortæl vores supportteam om dine Excel- eller CSV-filer. Vi hjælper dig med at planlægge de næste skridt i importen af kundedata.",
+    "nl": "Vertel ons ondersteuningsteam welke Excel- of csv-bestanden u hebt. We helpen u de volgende stappen voor de import van uw klantgegevens te plannen.",
+    "es": "Cuéntale a nuestro equipo de soporte qué archivos de Excel o CSV tienes. Te ayudaremos a planificar los siguientes pasos para importar los datos de tus clientes.",
+    "fr": "Parlez de vos fichiers Excel ou CSV à notre équipe d’assistance. Nous vous aiderons à préparer les prochaines étapes de l’importation de vos données clients.",
+    "de": "Erzählen Sie unserem Support-Team von Ihren Excel- oder CSV-Dateien. Wir helfen Ihnen, die nächsten Schritte für den Import Ihrer Kundendaten zu planen."
+  },
+  "Describe your current spreadsheet and the information you want to move.": {
+    "it": "Descrivi il foglio di calcolo che usi e quali informazioni vuoi trasferire.",
+    "pl": "Opisz obecny arkusz i informacje, które chcesz przenieść.",
+    "da": "Beskriv dit nuværende regneark og de oplysninger, du vil flytte.",
+    "nl": "Beschrijf uw huidige spreadsheet en de gegevens die u wilt overzetten.",
+    "es": "Describe tu hoja de cálculo actual y la información que quieres trasladar.",
+    "fr": "Décrivez votre tableur actuel et les informations à transférer.",
+    "de": "Beschreiben Sie Ihre aktuelle Tabelle und die Informationen, die Sie übertragen möchten."
+  },
+  "Our team will discuss the file format and the appropriate way to share your data.": {
+    "it": "Il nostro team valuterà con te il formato dei file e il modo più adatto per condividere i dati.",
+    "pl": "Nasz zespół omówi format pliku i odpowiedni sposób udostępnienia danych.",
+    "da": "Vores team gennemgår filformatet og den rette måde at dele dine data på.",
+    "nl": "Ons team bespreekt met u de bestandsindeling en hoe u uw gegevens het beste kunt delen.",
+    "es": "Nuestro equipo te indicará qué formato utilizar y cuál es la forma adecuada de compartir tus datos.",
+    "fr": "Notre équipe vous conseillera sur le format du fichier et la façon de partager vos données.",
+    "de": "Unser Team bespricht mit Ihnen das Dateiformat und den geeigneten Weg zur Weitergabe Ihrer Daten."
+  },
+  "Review the import details with support before migration.": {
+    "it": "Prima della migrazione, verifica i dettagli dell’importazione con l’assistenza.",
+    "pl": "Przed migracją omów szczegóły importu z zespołem pomocy.",
+    "da": "Gennemgå importoplysningerne med support, før du migrerer.",
+    "nl": "Neem de importgegevens door met ons ondersteuningsteam voordat de migratie begint.",
+    "es": "Revisa los detalles de la importación con el equipo de soporte antes de iniciar la migración.",
+    "fr": "Vérifiez les modalités d’importation avec l’assistance avant la migration.",
+    "de": "Klären Sie vor der Migration die Details des Imports mit dem Support."
+  },
+  "Business name": {
+    "it": "Nome dell’azienda",
+    "pl": "Nazwa firmy",
+    "da": "Virksomhedens navn",
+    "nl": "Bedrijfsnaam",
+    "es": "Nombre de la empresa",
+    "fr": "Nom de l’entreprise",
+    "de": "Unternehmensname"
+  },
+  "Spreadsheet format": {
+    "it": "Formato del foglio di calcolo",
+    "pl": "Format arkusza",
+    "da": "Regnearksformat",
+    "nl": "Spreadsheetindeling",
+    "es": "Formato de la hoja de cálculo",
+    "fr": "Format du tableur",
+    "de": "Tabellenformat"
+  },
+  "Excel and CSV": {
+    "it": "Excel e CSV",
+    "pl": "Excel i CSV",
+    "da": "Excel og CSV",
+    "nl": "Excel en CSV",
+    "es": "Excel y CSV",
+    "fr": "Excel et CSV",
+    "de": "Excel und CSV"
+  },
+  "What would you like to import?": {
+    "it": "Cosa vuoi importare?",
+    "pl": "Co chcesz zaimportować?",
+    "da": "Hvad vil du gerne importere?",
+    "nl": "Wat wilt u importeren?",
+    "es": "¿Qué quieres importar?",
+    "fr": "Que souhaitez-vous importer ?",
+    "de": "Was möchten Sie importieren?"
+  },
+  "For example: client names, addresses and service schedules.": {
+    "it": "Ad esempio: nomi e indirizzi dei clienti, calendario degli interventi.",
+    "pl": "Na przykład: nazwy klientów, adresy i harmonogramy usług.",
+    "da": "For eksempel: kundenavne, adresser og serviceplaner.",
+    "nl": "Bijvoorbeeld: klantnamen, adressen en schoonmaakroosters.",
+    "es": "Por ejemplo: nombres de clientes, direcciones y calendarios de servicios.",
+    "fr": "Par exemple : noms des clients, adresses et plannings d’intervention.",
+    "de": "Zum Beispiel: Kundennamen, Adressen und Einsatzpläne."
+  },
+  "This opens your email app with a draft addressed to support@cleanmaapp.com. Please do not include passwords or sensitive client records in your initial message.": {
+    "it": "Si aprirà la tua app di posta con una bozza indirizzata a support@cleanmaapp.com. Non includere password o dati sensibili dei clienti nel primo messaggio.",
+    "pl": "W aplikacji pocztowej otworzy się wersja robocza wiadomości do support@cleanmaapp.com. Nie wpisuj haseł ani poufnych danych klientów w pierwszej wiadomości.",
+    "da": "Dette åbner en kladde i din e-mailapp med support@cleanmaapp.com som modtager. Undlad at medtage adgangskoder eller følsomme kundeoplysninger i din første besked.",
+    "nl": "Hiermee opent u in uw e-mailapp een conceptbericht aan support@cleanmaapp.com. Vermeld in uw eerste bericht geen wachtwoorden of gevoelige klantgegevens.",
+    "es": "Al continuar se abre tu aplicación de correo con un borrador dirigido a support@cleanmaapp.com. No incluyas contraseñas ni datos sensibles de tus clientes en el primer mensaje.",
+    "fr": "Votre application de messagerie ouvrira un brouillon destiné à support@cleanmaapp.com. N’indiquez pas de mot de passe ni de données clients sensibles dans votre premier message.",
+    "de": "Ihr E-Mail-Programm öffnet einen Entwurf an support@cleanmaapp.com. Bitte geben Sie in Ihrer ersten Nachricht keine Passwörter oder sensiblen Kundendaten an."
+  },
+  "Request Migration Help": {
+    "it": "Richiedi assistenza per la migrazione",
+    "pl": "Poproś o pomoc w migracji",
+    "da": "Bed om hjælp til migrering",
+    "nl": "Vraag hulp bij de migratie",
+    "es": "Solicitar ayuda con la migración",
+    "fr": "Demander de l’aide pour la migration",
+    "de": "Unterstützung bei der Migration anfragen"
+  },
+  "Or email support directly": {
+    "it": "Oppure scrivi direttamente all’assistenza",
+    "pl": "Lub napisz bezpośrednio do pomocy technicznej",
+    "da": "Eller skriv direkte til support",
+    "nl": "Of mail ons ondersteuningsteam rechtstreeks",
+    "es": "O escribe directamente a soporte",
+    "fr": "Ou écrire directement à l’assistance",
+    "de": "Oder schreiben Sie direkt an den Support"
+  },
+  "About Us — CleanMa": {
+    "it": "Chi siamo — CleanMa",
+    "pl": "O nas — CleanMa",
+    "da": "Om os — CleanMa",
+    "nl": "Over ons — CleanMa",
+    "es": "Quiénes somos — CleanMa",
+    "fr": "À propos — CleanMa",
+    "de": "Über uns — CleanMa"
+  },
+  "Data Migration — CleanMa": {
+    "it": "Migrazione dei dati — CleanMa",
+    "pl": "Migracja danych — CleanMa",
+    "da": "Datamigrering — CleanMa",
+    "nl": "Gegevensmigratie — CleanMa",
+    "es": "Migración de datos — CleanMa",
+    "fr": "Migration des données — CleanMa",
+    "de": "Datenmigration — CleanMa"
+  },
+  "Contact CleanMa — CleanMa": {
+    "es": "Contacta con CleanMa — CleanMa",
+    "it": "Contatta CleanMa — CleanMa",
+    "fr": "Contacter CleanMa — CleanMa",
+    "de": "CleanMa kontaktieren — CleanMa",
+    "pl": "Kontakt z CleanMa — CleanMa",
+    "da": "Kontakt CleanMa — CleanMa",
+    "nl": "Contact met CleanMa — CleanMa"
+  },
+  "Contact CleanMa about plans, optional extras or help with your account.": {
+    "es": "Contacta con CleanMa para informarte sobre los planes, los complementos o tu cuenta.",
+    "it": "Contatta CleanMa per informazioni su piani, funzionalità aggiuntive o assistenza con il tuo account.",
+    "fr": "Contactez CleanMa pour parler des offres, des options ou obtenir de l’aide avec votre compte.",
+    "de": "Kontaktieren Sie CleanMa bei Fragen zu Tarifen, Zusatzoptionen oder Ihrem Konto.",
+    "pl": "Skontaktuj się z CleanMa w sprawie planów, dodatków lub pomocy z kontem.",
+    "da": "Kontakt CleanMa om abonnementer, tilkøb eller hjælp til din konto.",
+    "nl": "Neem contact op met CleanMa over abonnementen, extra opties of hulp met je account."
+  },
+  "Contact": {
+    "es": "Contacto",
+    "it": "Contatti",
+    "fr": "Contact",
+    "de": "Kontakt",
+    "pl": "Kontakt",
+    "da": "Kontakt",
+    "nl": "Contact"
+  },
+  "Speak to the CleanMa team": {
+    "es": "Habla con el equipo de CleanMa",
+    "it": "Parla con il team di CleanMa",
+    "fr": "Échangez avec l’équipe CleanMa",
+    "de": "Sprechen Sie mit dem CleanMa-Team",
+    "pl": "Porozmawiaj z zespołem CleanMa",
+    "da": "Tal med CleanMa-teamet",
+    "nl": "Praat met het CleanMa-team"
+  },
+  "Ask us about plans, optional extras or how CleanMa can fit your cleaning business.": {
+    "es": "Pregúntanos por los planes, los complementos o cómo CleanMa puede adaptarse a tu empresa de limpieza.",
+    "it": "Chiedici informazioni su piani, funzionalità aggiuntive o su come CleanMa può aiutare la tua impresa di pulizie.",
+    "fr": "Posez-nous vos questions sur les offres, les options ou la façon dont CleanMa peut s’adapter à votre entreprise de nettoyage.",
+    "de": "Fragen Sie uns nach Tarifen, Zusatzoptionen oder wie CleanMa zu Ihrem Reinigungsunternehmen passt.",
+    "pl": "Zapytaj nas o plany, dodatki lub o to, jak CleanMa może pomóc Twojej firmie sprzątającej.",
+    "da": "Spørg os om abonnementer, tilkøb eller om, hvordan CleanMa kan passe til din rengøringsvirksomhed.",
+    "nl": "Vraag ons naar abonnementen, extra opties of hoe CleanMa bij je schoonmaakbedrijf past."
+  },
+  "Sales and enquiries": {
+    "es": "Ventas y consultas",
+    "it": "Vendite e informazioni",
+    "fr": "Ventes et renseignements",
+    "de": "Vertrieb und Anfragen",
+    "pl": "Sprzedaż i zapytania",
+    "da": "Salg og henvendelser",
+    "nl": "Verkoop en vragen"
+  },
+  "Tell us a little about your business and what you need. We’ll reply by email.": {
+    "es": "Cuéntanos un poco sobre tu empresa y lo que necesitas. Te responderemos por correo electrónico.",
+    "it": "Raccontaci qualcosa della tua impresa e di cosa hai bisogno. Ti risponderemo via email.",
+    "fr": "Parlez-nous de votre entreprise et de vos besoins. Nous vous répondrons par e-mail.",
+    "de": "Erzählen Sie uns kurz von Ihrem Unternehmen und Ihrem Bedarf. Wir antworten per E-Mail.",
+    "pl": "Napisz krótko o swojej firmie i potrzebach. Odpowiemy e-mailem.",
+    "da": "Fortæl kort om din virksomhed, og hvad du har brug for. Vi svarer via mail.",
+    "nl": "Vertel kort over je bedrijf en wat je nodig hebt. We reageren per e-mail."
+  },
+  "Already using CleanMa?": {
+    "es": "¿Ya utilizas CleanMa?",
+    "it": "Usi già CleanMa?",
+    "fr": "Vous utilisez déjà CleanMa ?",
+    "de": "Nutzen Sie CleanMa bereits?",
+    "pl": "Korzystasz już z CleanMa?",
+    "da": "Bruger du allerede CleanMa?",
+    "nl": "Gebruik je CleanMa al?"
+  },
+  "For help with your account, email our support team. Please don’t include passwords or payment details.": {
+    "es": "Si necesitas ayuda con tu cuenta, escribe a nuestro equipo de soporte. No incluyas contraseñas ni datos de pago.",
+    "it": "Per assistenza con il tuo account, scrivi al nostro team di supporto. Non includere password o dati di pagamento.",
+    "fr": "Pour obtenir de l’aide avec votre compte, écrivez à notre équipe d’assistance. N’indiquez ni mots de passe ni informations de paiement.",
+    "de": "Bei Fragen zu Ihrem Konto schreiben Sie unserem Support-Team. Bitte geben Sie keine Passwörter oder Zahlungsdaten an.",
+    "pl": "Jeśli potrzebujesz pomocy z kontem, napisz do naszego zespołu wsparcia. Nie podawaj haseł ani danych płatniczych.",
+    "da": "Skriv til vores supportteam, hvis du har brug for hjælp til din konto. Undlad venligst adgangskoder og betalingsoplysninger.",
+    "nl": "Mail ons supportteam voor hulp met je account. Vermeld geen wachtwoorden of betaalgegevens."
+  },
+  "Page Not Found": {
+    "fr": "Page introuvable",
+    "de": "Seite nicht gefunden",
+    "es": "Página no encontrada",
+    "nl": "Pagina niet gevonden",
+    "pl": "Nie znaleziono strony",
+    "da": "Siden blev ikke fundet",
+    "it": "Pagina non trovata"
+  },
+  "Automate your UK cleaning business with CleanMa. Manage schedules and teams, track GPS check-ins, automate payments and give clients a dedicated portal.": {
+    "fr": "Automatisez la gestion de votre entreprise de nettoyage au Royaume-Uni avec CleanMa. Gérez vos plannings et vos équipes, suivez les pointages GPS, automatisez les paiements et mettez un portail dédié à la disposition de vos clients.",
+    "de": "Automatisieren Sie die Abläufe Ihres Reinigungsunternehmens im Vereinigten Königreich mit CleanMa. Verwalten Sie Einsatzpläne und Teams, verfolgen Sie GPS-Check-ins, automatisieren Sie Zahlungen und stellen Sie Ihren Kunden ein eigenes Portal bereit.",
+    "es": "Automatiza la gestión de tu empresa de limpieza en el Reino Unido con CleanMa. Organiza los horarios y los equipos, registra las llegadas por GPS, automatiza los pagos y ofrece a tus clientes un portal propio.",
+    "nl": "Automatiseer je schoonmaakbedrijf in het Verenigd Koninkrijk met CleanMa. Beheer roosters en teams, volg aankomsten via gps, automatiseer betalingen en geef klanten een eigen portaal.",
+    "pl": "Zautomatyzuj pracę swojej firmy sprzątającej w Wielkiej Brytanii z CleanMa. Zarządzaj grafikami i zespołami, śledź rozpoczęcie pracy z użyciem GPS, automatyzuj płatności i udostępnij klientom własny portal.",
+    "da": "Automatisér driften af dit rengøringsfirma i Storbritannien med CleanMa. Administrér vagtplaner og teams, følg GPS-indtjekninger, automatisér betalinger, og giv kunderne deres egen portal.",
+    "it": "Automatizza la gestione della tua impresa di pulizie nel Regno Unito con CleanMa. Organizza turni e squadre, monitora le presenze tramite GPS, automatizza i pagamenti e offri ai clienti un portale dedicato."
+  },
+  "Menu Open": {
+    "fr": "Ouvrir le menu",
+    "de": "Menü öffnen",
+    "es": "Abrir menú",
+    "nl": "Menu openen",
+    "pl": "Otwórz menu",
+    "da": "Åbn menu",
+    "it": "Apri menu"
+  },
+  "Menu Close": {
+    "fr": "Fermer le menu",
+    "de": "Menü schließen",
+    "es": "Cerrar menú",
+    "nl": "Menu sluiten",
+    "pl": "Zamknij menu",
+    "da": "Luk menu",
+    "it": "Chiudi menu"
+  },
+  "Page not found": {
+    "fr": "Page introuvable",
+    "de": "Seite nicht gefunden",
+    "es": "Página no encontrada",
+    "nl": "Pagina niet gevonden",
+    "pl": "Nie znaleziono strony",
+    "da": "Siden blev ikke fundet",
+    "it": "Pagina non trovata"
+  },
+  "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.": {
+    "fr": "La page que vous recherchez a peut-être été supprimée ou renommée, ou elle est temporairement indisponible.",
+    "de": "Die gesuchte Seite wurde möglicherweise entfernt oder umbenannt oder ist vorübergehend nicht verfügbar.",
+    "es": "Es posible que la página que buscas se haya eliminado, haya cambiado de nombre o no esté disponible temporalmente.",
+    "nl": "De pagina die je zoekt, is mogelijk verwijderd, heeft een andere naam gekregen of is tijdelijk niet beschikbaar.",
+    "pl": "Strona, której szukasz, mogła zostać usunięta, zmienić nazwę albo być chwilowo niedostępna.",
+    "da": "Siden, du leder efter, kan være blevet fjernet, have skiftet navn eller være midlertidigt utilgængelig.",
+    "it": "La pagina che cerchi potrebbe essere stata rimossa, rinominata o essere temporaneamente non disponibile."
+  },
+  "Back to home": {
+    "fr": "Retour à l’accueil",
+    "de": "Zur Startseite",
+    "es": "Volver al inicio",
+    "nl": "Terug naar de startpagina",
+    "pl": "Wróć na stronę główną",
+    "da": "Tilbage til forsiden",
+    "it": "Torna alla pagina iniziale"
+  },
+  "FAQ": {
+    "fr": "FAQ",
+    "de": "Häufige Fragen",
+    "es": "Preguntas frecuentes",
+    "nl": "Veelgestelde vragen",
+    "pl": "Najczęstsze pytania",
+    "da": "Ofte stillede spørgsmål",
+    "it": "Domande frequenti"
+  },
+  "Cleaner Login": {
+    "fr": "Connexion du personnel de nettoyage",
+    "de": "Anmeldung für Reinigungskräfte",
+    "es": "Acceso para personal de limpieza",
+    "nl": "Inloggen voor schoonmakers",
+    "pl": "Logowanie dla personelu sprzątającego",
+    "da": "Login for rengøringspersonale",
+    "it": "Accesso addetti alle pulizie"
+  }
+}

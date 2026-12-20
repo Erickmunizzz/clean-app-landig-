@@ -1,13 +1,22 @@
 (() => {
+  const setMessage = (element, message) => {
+    element.textContent = message;
+    if (message) {
+      element.dataset.newsletterMessage = message;
+      element.dispatchEvent(new Event('cleanma:newsletter-message', { bubbles: true }));
+    } else {
+      delete element.dataset.newsletterMessage;
+    }
+  };
   for (const contact of document.querySelectorAll('[data-support-contact]')) {
     const link = contact.querySelector('a');
     const copy = contact.querySelector('[data-copy-email]');
     const status = contact.querySelector('[data-copy-status]');
     copy.addEventListener('click', async () => {
-      status.textContent = '';
+      setMessage(status, '');
       try {
         await navigator.clipboard.writeText(link.textContent.trim());
-        status.textContent = 'Email copied.';
+        setMessage(status, 'Email copied.');
       } catch {
         const selection = window.getSelection();
         const range = document.createRange();
@@ -16,7 +25,7 @@
         selection?.addRange(range);
         let copied = false;
         try { copied = document.execCommand?.('copy') === true; } catch { /* Manual selection remains available. */ }
-        status.textContent = copied ? 'Email copied.' : 'Select the address to copy it manually.';
+        setMessage(status, copied ? 'Email copied.' : 'Select the address to copy it manually.');
       }
     });
   }
@@ -33,8 +42,8 @@
     if (button.disabled || !form.reportValidity()) return;
 
     button.disabled = true;
-    button.textContent = 'Sending…';
-    status.textContent = '';
+    setMessage(button, 'Sending…');
+    setMessage(status, '');
     delete status.dataset.state;
     contact.hidden = true;
 
@@ -56,13 +65,13 @@
 
       form.reset();
       status.dataset.state = 'success';
-      status.textContent = 'Thanks for subscribing to CleanMa tips and offers!';
+      setMessage(status, 'Thanks for subscribing to CleanMa tips and offers!');
     } catch {
-      status.textContent = 'We couldn’t save your subscription. Email us if you’d like to join.';
+      setMessage(status, 'We couldn’t save your subscription. Email us if you’d like to join.');
       contact.hidden = false;
     } finally {
       button.disabled = false;
-      button.textContent = 'Subscribe';
+      setMessage(button, 'Subscribe');
     }
   });
 })();

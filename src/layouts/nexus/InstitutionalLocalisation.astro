@@ -1,0 +1,52 @@
+---
+import NewsletterLocalisation from "./NewsletterLocalisation.astro";
+---
+<NewsletterLocalisation />
+<script>
+  import english from "../../content/landing-locales/home.en.json";
+  import secondary from "../../content/landing-locales/institutional.json";
+  import { applyHomeMessages, collectHomeMessages, createCatalogue, marketLanguage } from "../../lib/home-localisation.mjs";
+
+  const packs = import.meta.glob("../../content/landing-locales/home.*.json", { import: "default" });
+  const additional = Object.entries(secondary);
+  const messages = collectHomeMessages(document, [...english, ...additional.map(([text]) => ({ text }))]);
+  // Scope the only SVG translations to the fixed header menu title elements.
+  for (const label of document.querySelectorAll("header svg > title")) {
+    const node = label.firstChild;
+    const original = node?.nodeValue;
+    const key = original?.trim();
+    if (node && original && (key === "Menu Open" || key === "Menu Close")) {
+      messages.text.push({ node, key, original });
+    }
+  }
+  const title = document.title;
+  const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+  const originalDescription = description?.content;
+  let generation = 0;
+
+  async function refresh() {
+    const request = ++generation;
+    const locale = marketLanguage(document.documentElement.dataset.market, navigator.languages[0]);
+    const language = locale === "en-US" ? locale : locale.split("-")[0];
+    const pack = language === "en" ? undefined : packs[`../../content/landing-locales/home.${language}.json`];
+    const catalogue = typeof pack === "function"
+      ? createCatalogue(english, await pack())
+      : new Map<string, string>();
+    if (request !== generation) return;
+    for (const [text, values] of additional) {
+      const translation = (values as Record<string, string>)[language];
+      if (translation) catalogue.set(text, translation);
+    }
+    applyHomeMessages(messages, catalogue);
+    document.title = catalogue.get(title) ?? title;
+    if (description && originalDescription) {
+      description.content = catalogue.get(originalDescription) ?? originalDescription;
+    }
+    document.documentElement.lang = locale;
+    document.dispatchEvent(new CustomEvent("cleanma:home-language-change"));
+  }
+
+  const apply = () => { void refresh().catch(() => { /* keep the last usable language if loading fails */ }); };
+  document.addEventListener("cleanma:market-change", apply);
+  apply();
+</script>
