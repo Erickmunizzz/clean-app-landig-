@@ -291,5 +291,86 @@
     "es": "Migración de datos — CleanMa",
     "fr": "Migration des données — CleanMa",
     "de": "Datenmigration — CleanMa"
+  },
+  "Contact CleanMa — CleanMa": {
+    "es": "Contacta con CleanMa — CleanMa",
+    "it": "Contatta CleanMa — CleanMa",
+    "fr": "Contacter CleanMa — CleanMa",
+    "de": "CleanMa kontaktieren — CleanMa",
+    "pl": "Kontakt z CleanMa — CleanMa",
+    "da": "Kontakt CleanMa — CleanMa",
+    "nl": "Contact met CleanMa — CleanMa"
+  },
+  "Contact CleanMa about plans, optional extras or help with your account.": {
+    "es": "Contacta con CleanMa para informarte sobre los planes, los complementos o tu cuenta.",
+    "it": "Contatta CleanMa per informazioni su piani, funzionalità aggiuntive o assistenza con il tuo account.",
+    "fr": "Contactez CleanMa pour parler des offres, des options ou obtenir de l’aide avec votre compte.",
+    "de": "Kontaktieren Sie CleanMa bei Fragen zu Tarifen, Zusatzoptionen oder Ihrem Konto.",
+    "pl": "Skontaktuj się z CleanMa w sprawie planów, dodatków lub pomocy z kontem.",
+    "da": "Kontakt CleanMa om abonnementer, tilkøb eller hjælp til din konto.",
+    "nl": "Neem contact op met CleanMa over abonnementen, extra opties of hulp met je account."
+  },
+  "Contact": {
+    "es": "Contacto",
+    "it": "Contatti",
+    "fr": "Contact",
+    "de": "Kontakt",
+    "pl": "Kontakt",
+    "da": "Kontakt",
+    "nl": "Contact"
+  },
+  "Speak to the CleanMa team": {
+    "es": "Habla con el equipo de CleanMa",
+    "it": "Parla con il team di CleanMa",
+    "fr": "Échangez avec l’équipe CleanMa",
+    "de": "Sprechen Sie mit dem CleanMa-Team",
+    "pl": "Porozmawiaj z zespołem CleanMa",
+    "da": "Tal med CleanMa-teamet",
+    "nl": "Praat met het CleanMa-team"
+  },
+  "Ask us about plans, optional extras or how CleanMa can fit your cleaning business.": {
+    "es": "Pregúntanos por los planes, los complementos o cómo CleanMa puede adaptarse a tu empresa de limpieza.",
+    "it": "Chiedici informazioni su piani, funzionalità aggiuntive o su come CleanMa può aiutare la tua impresa di pulizie.",
+    "fr": "Posez-nous vos questions sur les offres, les options ou la façon dont CleanMa peut s’adapter à votre entreprise de nettoyage.",
+    "de": "Fragen Sie uns nach Tarifen, Zusatzoptionen oder wie CleanMa zu Ihrem Reinigungsunternehmen passt.",
+    "pl": "Zapytaj nas o plany, dodatki lub o to, jak CleanMa może pomóc Twojej firmie sprzątającej.",
+    "da": "Spørg os om abonnementer, tilkøb eller om, hvordan CleanMa kan passe til din rengøringsvirksomhed.",
+    "nl": "Vraag ons naar abonnementen, extra opties of hoe CleanMa bij je schoonmaakbedrijf past."
+  },
+  "Sales and enquiries": {
+    "es": "Ventas y consultas",
+    "it": "Vendite e informazioni",
+    "fr": "Ventes et renseignements",
+    "de": "Vertrieb und Anfragen",
+    "pl": "Sprzedaż i zapytania",
+    "da": "Salg og henvendelser",
+    "nl": "Verkoop en vragen"
+  },
+  "Tell us a little about your business and what you need. We’ll reply by email.": {
+    "es": "Cuéntanos un poco sobre tu empresa y lo que necesitas. Te responderemos por correo electrónico.",
+    "it": "Raccontaci qualcosa della tua impresa e di cosa hai bisogno. Ti risponderemo via email.",
+    "fr": "Parlez-nous de votre entreprise et de vos besoins. Nous vous répondrons par e-mail.",
+    "de": "Erzählen Sie uns kurz von Ihrem Unternehmen und Ihrem Bedarf. Wir antworten per E-Mail.",
+    "pl": "Napisz krótko o swojej firmie i potrzebach. Odpowiemy e-mailem.",
+    "da": "Fortæl kort om din virksomhed, og hvad du har brug for. Vi svarer via mail.",
+    "nl": "Vertel kort over je bedrijf en wat je nodig hebt. We reageren per e-mail."
+  },
+  "Already using CleanMa?": {
+    "es": "¿Ya utilizas CleanMa?",
+    "it": "Usi già CleanMa?",
+    "fr": "Vous utilisez déjà CleanMa ?",
+    "de": "Nutzen Sie CleanMa bereits?",
+    "pl": "Korzystasz już z CleanMa?",
+    "da": "Bruger du allerede CleanMa?",
+    "nl": "Gebruik je CleanMa al?"
+  },
+  "For help with your account, email our support team. Please don’t include passwords or payment details.": {
+    "es": "Si necesitas ayuda con tu cuenta, escribe a nuestro equipo de soporte. No incluyas contraseñas ni datos de pago.",
+    "it": "Per assistenza con il tuo account, scrivi al nostro team di supporto. Non includere password o dati di pagamento.",
+    "fr": "Pour obtenir de l’aide avec votre compte, écrivez à notre équipe d’assistance. N’indiquez ni mots de passe ni informations de paiement.",
+    "de": "Bei Fragen zu Ihrem Konto schreiben Sie unserem Support-Team. Bitte geben Sie keine Passwörter oder Zahlungsdaten an.",
+    "pl": "Jeśli potrzebujesz pomocy z kontem, napisz do naszego zespołu wsparcia. Nie podawaj haseł ani danych płatniczych.",
+    "da": "Skriv til vores supportteam, hvis du har brug for hjælp til din konto. Undlad venligst adgangskoder og betalingsoplysninger.",
+    "nl": "Mail ons supportteam voor hulp met je account. Vermeld geen wachtwoorden of betaalgegevens."
   }
 }

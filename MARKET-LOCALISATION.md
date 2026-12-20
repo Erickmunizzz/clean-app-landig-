@@ -19,4 +19,4 @@ Validated in Chromium at 390, 1024 and 1440 px: 10 markets, browser fallback, a 
 
 - /about and /migration use the saved market on direct navigation and update when the visitor changes country. The existing email destination, migration form submission values, links and underlying copy are unchanged.
 - The newsletter and copy-email controls have localized in-page status text. Requests, addresses, consent controls and handling remain unchanged. Terms and Privacy stay English.
-- /contact has not been rolled into the localization: it contains an example address, phone number, and unrelated starter-template feature copy. Replace those only after verifying the official contact details and scope. Other secondary routes, mixed dynamic content and authenticated app surfaces still require review.
+- /contact uses the existing CleanMa email destinations and demo anchor. It no longer includes starter-template contact details or an unimplemented form. Other secondary routes, mixed dynamic content and authenticated app surfaces still require review.
