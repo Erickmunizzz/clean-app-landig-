@@ -1,0 +1,282 @@
+---
+const enquiry = (subject: string) =>
+  `mailto:contact@cleanmaapp.com?subject=${encodeURIComponent(subject)}`;
+
+const extras = [
+  {
+    title: "Branded Client Portal",
+    icon: "fa-id-card",
+    description: "Interested in a client portal with your logo and colours? Give customers a familiar place to check upcoming visits and see what's been done.",
+    status: "Planned add-on",
+    action: "Register interest",
+    subject: "CleanMa: Branded Client Portal",
+  },
+  {
+    title: "Multi-branch & Team Management",
+    icon: "fa-sitemap",
+    description: "Tell us how your branches and teams work today. We’re exploring separate schedules and manager access, with an overview for the business owner.",
+    status: "Planned add-on",
+    action: "Register interest",
+    subject: "CleanMa: Multi-branch & Team Management",
+  },
+  {
+    title: "Custom Reporting",
+    icon: "fa-chart-column",
+    description: "Need a report for a contract review or an operations meeting? Tell us what you need to show, and we’ll confirm what can be built from your CleanMa data.",
+    status: "Quoted per project",
+    action: "Discuss a report",
+    subject: "CleanMa: Custom Reporting enquiry",
+  },
+];
+---
+<section id="add-ons" class="sp extras" aria-labelledby="extras-title">
+  <div class="container">
+    <header class="text-center mb-5">
+      <span class="slbl">Optional extras</span>
+      <h2 id="extras-title" class="stitle">Add what <span class="gt">your business needs</span></h2>
+      <p class="ssub mx-auto">A better website, a portal that looks like yours, and tools for a growing cleaning business. Separate from your CleanMa subscription.</p>
+    </header>
+
+    <article class="website-card">
+      <div class="website-copy">
+        <span class="extra-label"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Website service</span>
+        <h3>Website Design &amp; Refresh</h3>
+        <p>Give your cleaning business a modern, mobile-friendly site that makes it easy to see what you clean, where you work and how to request a quote.</p>
+        <dl class="website-rates">
+          <div><dt>Refresh an existing site</dt><dd><strong>From £299</strong></dd></div>
+          <div><dt>Build a new site</dt><dd><strong>From £499</strong></dd></div>
+        </dl>
+        <p class="price-note">One-off project prices. We agree the scope and final quote before work starts. Hosting and domain renewals are separate, if needed.</p>
+        <a class="bgrd btn extra-button" href={enquiry("CleanMa: Website Design & Refresh quote")}>
+          Request a website quote <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="website-art" aria-hidden="true">
+        <div class="mini-browser">
+          <div class="mini-toolbar"><span></span><span></span><span></span></div>
+          <div class="mini-body">
+            <div class="mini-caption">YOUR CLEANING BUSINESS</div>
+            <div class="mini-headline">Make a great first impression.</div>
+            <div class="mini-line"></div>
+            <div class="mini-line mini-line-short"></div>
+            <div class="mini-cta">Request a quote <span>↗</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="extras-grid">
+      {extras.map((extra) => (
+        <article class="extra-card">
+          <span class="extra-label"><i class:list={["fa-solid", extra.icon]} aria-hidden="true"></i> {extra.status}</span>
+          <h3>{extra.title}</h3>
+          <p>{extra.description}</p>
+          <a class="extra-link" href={enquiry(extra.subject)} aria-label={`${extra.action}: ${extra.title}`}>
+            {extra.action} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .extras {
+    scroll-margin-top: 10rem;
+    color: var(--tx);
+    background: var(--bg);
+  }
+
+  .website-card,
+  .extra-card {
+    border: 1px solid var(--bd2);
+    border-radius: 1.25rem;
+    background: var(--sf);
+  }
+
+  .website-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
+    padding: clamp(1.25rem, 4vw, 2.75rem);
+    align-items: center;
+    background:
+      radial-gradient(ellipse at top right, color-mix(in srgb, var(--pur) 14%, transparent), transparent 66%),
+      var(--sf);
+  }
+
+  .extra-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    margin-bottom: 1rem;
+    color: var(--tx2);
+    font-size: .79rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+  }
+
+  .extra-label i {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--tx);
+    background: color-mix(in srgb, var(--pur) 19%, var(--sf));
+    border: 1px solid var(--bd2);
+    border-radius: .55rem;
+  }
+
+  .extras h3 {
+    font-size: 1.3rem;
+    line-height: 1.24;
+    font-weight: 700;
+    margin-bottom: .65rem;
+    color: var(--tx);
+  }
+
+  .website-copy h3 {
+    font-size: clamp(1.55rem, 3.5vw, 2.45rem);
+    letter-spacing: -.025em;
+  }
+
+  .website-copy p,
+  .extra-card p {
+    color: var(--tx2);
+    line-height: 1.6;
+  }
+
+  .website-rates {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+    margin: 1.2rem 0 .75rem;
+  }
+
+  .website-rates > div {
+    background: var(--bg2);
+    border: 1px solid var(--bd);
+    border-radius: .75rem;
+    padding: .7rem .8rem;
+  }
+
+  .website-rates dt,
+  .price-note {
+    color: var(--tx2);
+    font-size: .85rem;
+  }
+
+  .website-rates dd {
+    margin: .13rem 0 0;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+  }
+
+  .extra-button,
+  .extra-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    min-height: 44px;
+  }
+
+  .extra-button:focus-visible,
+  .extra-link:focus-visible {
+    outline: 2px solid var(--blu);
+    outline-offset: 4px;
+  }
+
+  .website-art {
+    pointer-events: none;
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid var(--bd2);
+    border-radius: 1rem;
+    background:
+      radial-gradient(ellipse at bottom left, color-mix(in srgb, var(--blu) 23%, transparent), transparent 72%),
+      var(--bg2);
+  }
+
+  .mini-browser {
+    max-width: 24rem;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid var(--bd2);
+    border-radius: .85rem;
+    background: var(--bg);
+    box-shadow: 0 14px 32px rgb(0 0 0 / .15);
+    transition: transform .25s ease;
+  }
+
+  .mini-toolbar {
+    display: flex;
+    gap: .32rem;
+    padding: .75rem;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--bd);
+  }
+
+  .mini-toolbar span {
+    width: .43rem;
+    height: .43rem;
+    border-radius: 50%;
+    background: var(--pur);
+  }
+
+  .mini-toolbar span:nth-child(2) { opacity: .65; }
+  .mini-toolbar span:nth-child(3) { opacity: .4; }
+
+  .mini-body { padding: clamp(1rem, 3vw, 1.7rem); }
+  .mini-caption { font-size: .63rem; letter-spacing: .12em; color: var(--tx2); }
+  .mini-headline { max-width: 13ch; font-size: clamp(1.2rem, 3vw, 1.85rem); line-height: 1.12; font-weight: 700; margin: .35rem 0 .9rem; }
+  .mini-line { height: .28rem; max-width: 9rem; border-radius: 2rem; background: var(--bd2); margin: .4rem 0; }
+  .mini-line-short { max-width: 6rem; }
+  .mini-cta { display: inline-flex; gap: .55rem; margin-top: .7rem; padding: .45rem .7rem; border-radius: .4rem; background: var(--grad); color: #fff; font-size: .7rem; font-weight: 700; }
+
+  .extras-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.75rem, 2vw, 1.5rem);
+    margin-top: clamp(.75rem, 2vw, 1.5rem);
+  }
+
+  .extra-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(1rem, 2.5vw, 1.6rem);
+    transition: border-color .2s ease, transform .2s ease;
+  }
+
+  .extra-link {
+    margin-top: auto;
+    color: var(--tx);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  .extra-link:hover { text-decoration: underline; }
+
+  @media (hover: hover) {
+    .website-card:hover .mini-browser { transform: translateY(-4px); }
+    .extra-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--pur);
+    }
+  }
+
+  @media (max-width: 991px) {
+    .website-card { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 767px) {
+    .extras-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .extra-card,
+    .mini-browser { transition: none; }
+    .extra-card:hover,
+    .website-card:hover .mini-browser { transform: none; }
+  }
+</style>
