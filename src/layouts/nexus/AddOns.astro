@@ -1,6 +1,5 @@
 ---
-const enquiry = (subject: string) =>
-  `mailto:contact@cleanmaapp.com?subject=${encodeURIComponent(subject)}`;
+const contactEmail = "contact@cleanmaapp.com";
 
 const extras = [
   {
@@ -9,15 +8,17 @@ const extras = [
     description: "Interested in a client portal with your logo and colours? Give customers a familiar place to check upcoming visits and see what's been done.",
     status: "Planned add-on",
     action: "Register interest",
-    subject: "CleanMa: Branded Client Portal",
+    price: "£29",
+    pricingUnit: "/ month",
   },
   {
-    title: "Multi-branch & Team Management",
+    title: "Advanced Multi-branch & Team Management",
     icon: "fa-sitemap",
-    description: "Tell us how your branches and teams work today. We’re exploring separate schedules and manager access, with an overview for the business owner.",
+    description: "For branches that need their own manager permissions and schedules, with one overview across teams. This is separate from the existing multi-location tools in Scale.",
     status: "Planned add-on",
     action: "Register interest",
-    subject: "CleanMa: Multi-branch & Team Management",
+    price: "£39",
+    pricingUnit: "/ month per additional branch",
   },
   {
     title: "Custom Reporting",
@@ -25,7 +26,8 @@ const extras = [
     description: "Need a report for a contract review or an operations meeting? Tell us what you need to show, and we’ll confirm what can be built from your CleanMa data.",
     status: "Quoted per project",
     action: "Discuss a report",
-    subject: "CleanMa: Custom Reporting enquiry",
+    price: "From £149",
+    pricingUnit: "per report · one-off",
   },
 ];
 ---
@@ -42,12 +44,13 @@ const extras = [
         <span class="extra-label"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Website service</span>
         <h3>Website Design &amp; Refresh</h3>
         <p>Give your cleaning business a modern, mobile-friendly site that makes it easy to see what you clean, where you work and how to request a quote.</p>
+        <p class="website-brief">Tell us how you’d like your site to look. Share your logo, colours, example sites and any changes or animations you have in mind. We’ll design around your brief and agree what’s included before we start.</p>
         <dl class="website-rates">
           <div><dt>Refresh an existing site</dt><dd><strong>From £299</strong></dd></div>
           <div><dt>Build a new site</dt><dd><strong>From £499</strong></dd></div>
         </dl>
         <p class="price-note">One-off project prices. We agree the scope and final quote before work starts. Hosting and domain renewals are separate, if needed.</p>
-        <a class="bgrd btn extra-button" href={enquiry("CleanMa: Website Design & Refresh quote")}>
+        <a class="bgrd btn extra-button" href="#extras-contact" data-extra-enquiry="Website Design & Refresh">
           Request a website quote <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
       </div>
@@ -72,14 +75,65 @@ const extras = [
           <span class="extra-label"><i class:list={["fa-solid", extra.icon]} aria-hidden="true"></i> {extra.status}</span>
           <h3>{extra.title}</h3>
           <p>{extra.description}</p>
-          <a class="extra-link" href={enquiry(extra.subject)} aria-label={`${extra.action}: ${extra.title}`}>
+          <p class="extra-price"><strong>{extra.price}</strong> <span>{extra.pricingUnit}</span></p>
+          <a class="extra-link" href="#extras-contact" data-extra-enquiry={extra.title} aria-label={`${extra.action}: ${extra.title}`}>
             {extra.action} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
         </article>
       ))}
     </div>
+
+    <div id="extras-contact" class="extras-contact" tabindex="-1" aria-labelledby="extras-contact-title">
+      <div>
+        <h3 id="extras-contact-title">Get in touch about an extra</h3>
+        <p data-enquiry-context>Copy our address and tell us what you’re interested in. There’s no payment to register interest or request a quote.</p>
+      </div>
+      <div class="extras-contact-actions">
+        <label for="extras-contact-email">Contact email</label>
+        <div class="extras-copy-row">
+          <input id="extras-contact-email" type="text" value={contactEmail} readonly spellcheck="false" />
+          <button type="button" class="bgrd btn extra-button" data-extras-copy hidden>Copy email</button>
+        </div>
+        <span class="extras-copy-status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
   </div>
 </section>
+
+<script>
+  const extras = document.getElementById("add-ons");
+  const contact = document.getElementById("extras-contact");
+  const address = document.getElementById("extras-contact-email");
+  const copy = contact?.querySelector<HTMLButtonElement>("[data-extras-copy]");
+  const status = contact?.querySelector<HTMLElement>(".extras-copy-status");
+  const context = contact?.querySelector<HTMLElement>("[data-enquiry-context]");
+
+  if (extras && contact && address instanceof HTMLInputElement && copy && status && context) {
+    copy.hidden = false;
+
+    for (const link of extras.querySelectorAll<HTMLAnchorElement>("[data-extra-enquiry]")) {
+      link.addEventListener("click", () => {
+        const extra = link.dataset.extraEnquiry;
+        if (!extra) return;
+        context.textContent = `Copy our address and send us a note about ${extra}. There’s no payment to register interest or request a quote.`;
+        status.textContent = "";
+        contact.focus({ preventScroll: true });
+      });
+    }
+
+    copy.addEventListener("click", async () => {
+      status.textContent = "";
+      try {
+        await navigator.clipboard.writeText(address.value);
+        status.textContent = "Email address copied.";
+      } catch {
+        address.focus();
+        address.select();
+        status.textContent = "Copy the selected email address.";
+      }
+    });
+  }
+</script>
 
 <style>
   .extras {
@@ -256,6 +310,54 @@ const extras = [
   }
 
   .extra-link:hover { text-decoration: underline; }
+  .website-copy .website-brief { margin-top: .7rem; }
+
+  .extra-card .extra-price {
+    width: 100%;
+    margin: auto 0 .45rem;
+    padding-top: .8rem;
+    border-top: 1px solid var(--bd2);
+    font-size: .85rem;
+  }
+
+  .extra-price strong { font-size: 1.2rem; color: var(--tx); }
+  .extra-card .extra-link { margin-top: 0; }
+
+  .extras-contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: clamp(.75rem, 2vw, 1.5rem);
+    padding: clamp(1rem, 2.5vw, 1.6rem);
+    scroll-margin-top: 11rem;
+    border: 1px solid var(--bd2);
+    border-radius: 1rem;
+    background: var(--bg2);
+  }
+
+  .extras-contact:focus-visible {
+    outline: 2px solid var(--blu);
+    outline-offset: 4px;
+  }
+
+  .extras-contact p { color: var(--tx2); margin-bottom: 0; }
+  .extras-contact-actions label { display: block; font-weight: 600; font-size: .85rem; margin-bottom: .35rem; }
+  .extras-copy-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem; }
+  .extras-copy-row input {
+    flex: 1 1 13rem;
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+    padding: .6rem .7rem;
+    border: 1px solid var(--bd2);
+    border-radius: .65rem;
+    background: var(--sf);
+    color: var(--tx);
+    font-size: .93rem;
+  }
+  .extras-copy-row button[hidden] { display: none; }
+  .extras-copy-status { display: block; min-height: 1.3rem; margin-top: .3rem; font-size: .85rem; color: var(--tx2); }
 
   @media (hover: hover) {
     .website-card:hover .mini-browser { transform: translateY(-4px); }
@@ -270,7 +372,7 @@ const extras = [
   }
 
   @media (max-width: 767px) {
-    .extras-grid { grid-template-columns: minmax(0, 1fr); }
+    .extras-grid, .extras-contact { grid-template-columns: minmax(0, 1fr); }
   }
 
   @media (prefers-reduced-motion: reduce) {
