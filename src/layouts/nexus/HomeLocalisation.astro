@@ -1,0 +1,45 @@
+<script>
+  import english from "../../content/landing-locales/home.en.json";
+  import { applyHomeMessages, collectHomeMessages, createCatalogue, marketLanguage } from "../../lib/home-localisation.mjs";
+
+  const packs = import.meta.glob("../../content/landing-locales/home.*.json", { import: "default" });
+  let generation = 0;
+
+  if (document.body) {
+    const originalLanguage = document.documentElement.lang;
+    const messages = collectHomeMessages(document, english);
+
+    async function refreshHomeLocale() {
+      const request = ++generation;
+      const preferred = navigator.languages[0];
+      const locale = marketLanguage(document.documentElement.dataset.market, preferred);
+      const language = locale.split("-")[0];
+      const pack = language === "en" ? packs[`../../content/landing-locales/home.${locale}.json`] :
+        packs[`../../content/landing-locales/home.${language}.json`];
+
+      if (typeof pack !== "function") {
+        applyHomeMessages(messages, null);
+        document.documentElement.lang = originalLanguage;
+        document.dispatchEvent(new CustomEvent("cleanma:home-language-change"));
+        return;
+      }
+
+      try {
+        const translations = await pack();
+        const catalogue = createCatalogue(english, translations);
+        if (request !== generation) return;
+        applyHomeMessages(messages, catalogue);
+        document.documentElement.lang = locale;
+        document.dispatchEvent(new CustomEvent("cleanma:home-language-change"));
+      } catch {
+        if (request !== generation) return;
+        applyHomeMessages(messages, null);
+        document.documentElement.lang = originalLanguage;
+        document.dispatchEvent(new CustomEvent("cleanma:home-language-change"));
+      }
+    }
+
+    document.addEventListener("cleanma:market-change", refreshHomeLocale);
+    refreshHomeLocale();
+  }
+</script>

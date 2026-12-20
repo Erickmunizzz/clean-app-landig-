@@ -3,9 +3,9 @@ import { markets } from "@/lib/market-localisation.mjs";
 ---
 <div class="market-picker">
   <label for="market-picker-select">Country or region</label>
-  <select id="market-picker-select" data-market-picker>
+  <select id="market-picker-select" data-market-picker aria-label="Country or region">
     {Object.entries(markets).map(([code, market]) => (
-      <option value={code}>{market.country} ({market.currency})</option>
+      <option value={code} lang={market.locale}>{market.country} ({market.currency})</option>
     ))}
   </select>
 </div>
@@ -47,9 +47,9 @@ import { markets } from "@/lib/market-localisation.mjs";
 
 <style>
   .market-picker { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; }
-  .market-picker label { font-weight:600; font-size:.8rem; }
+  .market-picker label { position:absolute; clip:rect(0,0,0,0); width:1px; height:1px; overflow:hidden; white-space:nowrap; }
   .market-picker select {
-    min-height:44px; max-width:100%; border:1px solid #a4afc2; border-radius:.65rem;
+    min-height:44px; width:clamp(6.8rem, 12vw, 9.5rem); max-width:100%; border:1px solid #a4afc2; border-radius:.65rem;
     padding:.45rem 2rem .45rem .65rem; color:#121a2a; background-color:#fff; font:inherit;
   }
 </style>

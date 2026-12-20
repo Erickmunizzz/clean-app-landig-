@@ -1,5 +1,6 @@
 ---
 import Logo from "@/components/Logo.astro";
+import MarketPicker from "./MarketPicker.astro";
 import config from "@/config/config.json";
 import menu from "@/config/menu.json";
 
@@ -169,7 +170,8 @@ const { pathname } = Astro.url;
         )
       }
     </ul>
-    <div class="order-1 ml-auto flex items-center md:order-2 lg:ml-0">
+    <div class="order-1 ml-auto flex items-center gap-2 md:order-2 lg:ml-0">
+      <MarketPicker />
       {
         navigation_button.enable && (
           <a

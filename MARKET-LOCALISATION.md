@@ -10,3 +10,7 @@ This branch adds a tested selection and currency model, a coarse-region endpoint
 - Owner app needs real message keys for the React route layouts, navigation, login and screen copy; the Cleaner shell and the standalone generated /cleaner.html PWA both need the same language. Verify authenticated routes with fictitious data and the installed PWA. Backend templates and transactional emails are outside the app-interface scope and not modified.
 
 Verify the pure model with: `node --test tests/market-localisation.test.mjs`
+
+The preview also mounts the country picker and website-only price display, retaining GBP in actual checkout. The home message catalogue and translation adapter are staged separately from dynamic app messages. The authoritative legal pages remain English as requested. This is a preview branch, not a production change.
+
+Validated in Chromium at 390, 1024 and 1440 px: 10 markets, browser fallback, a mocked Vercel country hint, converted prices and annual units, retained English legal pages. The source catalogue contains 286 static homepage messages; it does not yet cover arbitrary subpages, every dynamic message, embedded media, or Owner/Cleaner translations. Preview branches must not be merged as complete internationalisation.
