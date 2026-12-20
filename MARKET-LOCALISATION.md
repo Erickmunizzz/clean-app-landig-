@@ -14,3 +14,9 @@ Verify the pure model with: `node --test tests/market-localisation.test.mjs`
 The preview also mounts the country picker and website-only price display, retaining GBP in actual checkout. The home message catalogue and translation adapter are staged separately from dynamic app messages. The authoritative legal pages remain English as requested. This is a preview branch, not a production change.
 
 Validated in Chromium at 390, 1024 and 1440 px: 10 markets, browser fallback, a mocked Vercel country hint, converted prices and annual units, retained English legal pages. The source catalogue contains 286 static homepage messages; it does not yet cover arbitrary subpages, every dynamic message, embedded media, or Owner/Cleaner translations. Preview branches must not be merged as complete internationalisation.
+
+## Institutional routes and newsletter status
+
+- /about and /migration use the saved market on direct navigation and update when the visitor changes country. The existing email destination, migration form submission values, links and underlying copy are unchanged.
+- The newsletter and copy-email controls have localized in-page status text. Requests, addresses, consent controls and handling remain unchanged. Terms and Privacy stay English.
+- /contact has not been rolled into the localization: it contains an example address, phone number, and unrelated starter-template feature copy. Replace those only after verifying the official contact details and scope. Other secondary routes, mixed dynamic content and authenticated app surfaces still require review.
