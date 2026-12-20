@@ -1,6 +1,6 @@
 # CleanMa country and language rollout draft
 
-This branch adds a tested selector and currency **model**, not a live country selector or translated production pages. Do not merge it as a finished translation.
+This branch adds a tested selection and currency model, a coarse-region endpoint, and an unmounted country-picker component, not a live country selector or translated production pages. Do not merge it as a finished translation.
 
 - UK, US, Spain, Italy, France, Germany, Poland, Switzerland, Denmark, Netherlands.
 - Region and language are separate preferences. Use manual selection first, then coarse request country (the Vercel country header from a private/no-store endpoint), then the supported browser language and UK fallback. Do not store an IP or use browser GPS. The main landing rewrites /api/* to the app; any new landing-only endpoint should not be placed under that catch-all.

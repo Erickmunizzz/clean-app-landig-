@@ -1,0 +1,55 @@
+---
+import { markets } from "@/lib/market-localisation.mjs";
+---
+<div class="market-picker">
+  <label for="market-picker-select">Country or region</label>
+  <select id="market-picker-select" data-market-picker>
+    {Object.entries(markets).map(([code, market]) => (
+      <option value={code}>{market.country} ({market.currency})</option>
+    ))}
+  </select>
+</div>
+
+<script>
+  import { normaliseMarket, resolveMarket } from "@/lib/market-localisation.mjs";
+
+  const key = "cleanma-market";
+  const picker = document.querySelector<HTMLSelectElement>("[data-market-picker]");
+  if (picker) {
+    const languages = navigator.languages;
+    let selected: string | undefined;
+    try { selected = normaliseMarket(localStorage.getItem(key)); } catch { /* session-only */ }
+
+    const apply = (market: string) => {
+      picker.value = market;
+      // Use a country hint for pricing/catalogue consumers; do not mark English text as translated.
+      document.documentElement.dataset.market = market;
+      document.dispatchEvent(new CustomEvent("cleanma:market-change", { detail: { market } }));
+    };
+    apply(resolveMarket({ selected, languages }));
+    picker.addEventListener("change", () => {
+      selected = normaliseMarket(picker.value);
+      if (!selected) return;
+      try { localStorage.setItem(key, selected); } catch { /* session-only */ }
+      apply(selected);
+    });
+
+    if (!selected) {
+      fetch("/market-context.json", { signal: AbortSignal.timeout(2500), cache: "no-store" })
+        .then((response) => response.ok ? response.json() : null)
+        .then((data) => {
+          if (!selected) apply(resolveMarket({ detected: data?.country, languages }));
+        })
+        .catch(() => { /* retain browser / UK fallback */ });
+    }
+  }
+</script>
+
+<style>
+  .market-picker { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; }
+  .market-picker label { font-weight:600; font-size:.8rem; }
+  .market-picker select {
+    min-height:44px; max-width:100%; border:1px solid #a4afc2; border-radius:.65rem;
+    padding:.45rem 2rem .45rem .65rem; color:#121a2a; background-color:#fff; font:inherit;
+  }
+</style>

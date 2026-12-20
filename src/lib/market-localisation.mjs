@@ -40,6 +40,7 @@ function regionFromLanguage(value) {
   }
 }
 
+/** @param {{ selected?: unknown, detected?: unknown, languages?: readonly unknown[] }} options */
 export function resolveMarket({ selected, detected, languages = [] } = {}) {
   const device = Array.isArray(languages) ? languages : [];
   return normaliseMarket(selected) ?? normaliseMarket(detected) ??

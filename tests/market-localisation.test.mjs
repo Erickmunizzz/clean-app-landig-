@@ -37,3 +37,14 @@ test('keeps UK amounts and tests all monthly and annual currency projections', (
   }
   assert.throws(() => getPriceReference('8999', 'US'), TypeError);
 });
+
+test('country response exposes only the supported region and is not cached', async () => {
+  const { GET, prerender } = await import('../src/pages/market-context.json.ts');
+  assert.equal(prerender, false);
+  for (const [hint, expected] of [['US', 'US'], ['XX', null], [undefined, null]]) {
+    const headers = hint ? { 'x-vercel-ip-country': hint } : {};
+    const response = GET({ request: new Request('https://cleanmaapp.com/market-context.json', { headers }) });
+    assert.equal(response.headers.get('cache-control'), 'private, no-store');
+    assert.deepEqual(await response.json(), { country: expected });
+  }
+});
