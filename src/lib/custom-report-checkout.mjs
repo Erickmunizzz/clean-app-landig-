@@ -3,14 +3,14 @@ export const reportAmount = 4900;
 export const reportType = "cleanma_custom_report";
 export const paidEvents = new Set(["checkout.session.completed", "checkout.session.async_payment_succeeded"]);
 
-export function reportConfig(env) {
+export function reportConfig(env, { requireEnabled = true } = {}) {
   const live = env.CLEANMA_REPORT_CHECKOUT_MODE === "live";
   const sandbox = env.CLEANMA_REPORT_CHECKOUT_MODE === "test";
   const key = env.CLEANMA_REPORT_STRIPE_KEY ?? "";
   const secret = env.CLEANMA_REPORT_WEBHOOK_SECRET ?? "";
   const price = env.CLEANMA_REPORT_STRIPE_PRICE ?? "";
   const origin = env.CLEANMA_REPORT_CHECKOUT_ORIGIN ?? "";
-  if (env.CLEANMA_REPORT_CHECKOUT_ENABLED !== "true" ||
+  if ((requireEnabled && env.CLEANMA_REPORT_CHECKOUT_ENABLED !== "true") ||
       (!live && !sandbox) ||
       !new RegExp(`^(sk|rk)_${live ? "live" : "test"}_[A-Za-z0-9]+$`).test(key) ||
       !/^whsec_[A-Za-z0-9]+$/.test(secret) ||
@@ -19,10 +19,11 @@ export function reportConfig(env) {
   return { key, secret, price, origin, live, requestPath };
 }
 
-export function checkoutParameters(config, reference) {
+export function checkoutParameters(config, reference, now = Date.now()) {
   const metadata = { cleanma_order_type: reportType, cleanma_report_reference: reference };
   return {
     mode: "payment",
+    expires_at: Math.floor(now / 1000) + 3600,
     locale: "en-GB",
     currency: "gbp",
     adaptive_pricing: { enabled: false },

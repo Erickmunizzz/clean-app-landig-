@@ -23,6 +23,7 @@ test("checkout is off unless all dedicated settings are present and environment 
   assert(config);
   assert.equal(reportConfig({}), null);
   assert.equal(reportConfig({ ...conf, CLEANMA_REPORT_CHECKOUT_ENABLED: "false" }), null);
+  assert(reportConfig({ ...conf, CLEANMA_REPORT_CHECKOUT_ENABLED: "false" }, { requireEnabled: false }));
   assert.equal(reportConfig({ ...conf, CLEANMA_REPORT_WEBHOOK_SECRET: "" }), null);
   assert.equal(reportConfig({ ...conf, CLEANMA_REPORT_CHECKOUT_MODE: "live" }), null);
   assert.equal(reportConfig({ ...conf, CLEANMA_REPORT_CHECKOUT_ORIGIN: "https://evil.vercel.app.evil.com" }), null);
@@ -30,7 +31,8 @@ test("checkout is off unless all dedicated settings are present and environment 
 });
 
 test("one-off English GBP checkout and strict owned price and Stripe-hosted quote", () => {
-  const p = checkoutParameters(config, ref);
+  const p = checkoutParameters(config, ref, 1700000000000);
+  assert.equal(p.expires_at, 1700003600);
   assert.equal(p.locale, "en-GB");
   assert.equal(p.mode, "payment");
   assert.equal(p.currency, "gbp");

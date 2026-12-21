@@ -6,7 +6,8 @@ export const prerender = false;
 const response = (status: number) => new Response(null, { status, headers: { "Cache-Control": "no-store" } });
 
 export const POST: APIRoute = async ({ request }) => {
-  const config = reportConfig(process.env);
+  // Keep accepting paid events for already-open sessions after sales are paused.
+  const config = reportConfig(process.env, { requireEnabled: false });
   if (!config) return response(503);
   const signature = request.headers.get("stripe-signature");
   if (!signature) return response(400);
