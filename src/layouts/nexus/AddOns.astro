@@ -1,6 +1,7 @@
 ---
 const contactEmail = "contact@cleanmaapp.com";
 
+const standaloneEnabled = process.env.CLEANMA_STANDALONE_PLANS_ENABLED === "true";
 const extras = [
   {
     title: "Branded Client Portal",
@@ -29,7 +30,7 @@ const extras = [
     price: "£49",
     pricingUnit: "per report · one-off",
   },
-];
+].filter((extra) => !standaloneEnabled || extra.status !== "Planned add-on");
 ---
 <section id="add-ons" class="sp extras" aria-labelledby="extras-title">
   <div class="container">
