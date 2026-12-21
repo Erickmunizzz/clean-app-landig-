@@ -1,39 +1,108 @@
 ---
 import { standaloneCheckoutPath, standalonePlans } from "../../lib/standalone-plans.mjs";
+
 const checkoutEnabled = process.env.CLEANMA_STANDALONE_PLANS_ENABLED === "true";
+const planDetails = {
+  "branded-client-portal": {
+    exampleLabel: "Example visit",
+    exampleTitle: "Office clean",
+    exampleStatus: "Scheduled",
+    highlights: ["Publish upcoming and completed visits", "Share revocable customer links"],
+  },
+  "advanced-multi-branch": {
+    exampleLabel: "Example branch",
+    exampleTitle: "Manchester",
+    exampleStatus: "2 teams · 6 upcoming visits",
+    highlights: ["Delegate scheduling to branch managers", "See branch teams and upcoming visits in one overview"],
+  },
+} as const;
 ---
 <section id="standalone-plans" class="sp standalone-plans" aria-labelledby="standalone-plans-title">
-  <div class="container">
-    <header class="text-center mb-4">
-      <span class="slbl">Separate subscriptions</span>
-      <h2 id="standalone-plans-title" class="stitle">Standalone plans</h2>
-      <p class="ssub mx-auto">Choose either monthly plan on its own. No Starter, Growth or Scale subscription required.</p>
+  <div class="standalone-shell">
+    <header class="standalone-heading">
+      <span class="standalone-eyebrow">
+        <span class="standalone-eyebrow-dot" aria-hidden="true"></span>
+        Separate subscriptions
+      </span>
+      <h2 id="standalone-plans-title">Standalone plans</h2>
+      <p>Choose either monthly plan on its own. No Starter, Growth or Scale subscription required.</p>
     </header>
-    {checkoutEnabled && <p class="standalone-price-note text-center mx-auto">Try either plan free for 14 days, no card required. After that, a paid subscription is required to keep using it. No automatic charge.</p>}
-    <p class="standalone-price-note text-center mx-auto" data-standalone-local-note hidden>Estimated local equivalent. Checkout charges in GBP. Your bank’s final conversion may differ.</p>
+
     <div class="standalone-grid">
       {standalonePlans.map((plan) => {
         const checkoutPath = standaloneCheckoutPath(plan.slug, checkoutEnabled);
+        const headingId = `standalone-title-${plan.slug}`;
+        const ctaId = `standalone-cta-${plan.slug}`;
+        const details = planDetails[plan.slug as keyof typeof planDetails];
         return (
-          <article class="pcard standalone-card" aria-labelledby={`standalone-title-${plan.slug}`}>
-            <span class="standalone-icon" aria-hidden="true"><i class:list={["fa-solid", plan.icon]}></i></span>
-            <h3 id={`standalone-title-${plan.slug}`}>{plan.title}</h3>
-            <p class="standalone-description">{plan.description}</p>
-            <div class="standalone-rate">
-              <p class="mb-0"><strong>£{plan.amountPence / 100}</strong> <span>{plan.unit}</span></p>
-              <span data-standalone-price={plan.amountPence} class="standalone-estimate" hidden aria-live="polite"></span>
+          <article class="standalone-card" aria-labelledby={headingId}>
+            <div class:list={["standalone-art", `standalone-art--${plan.slug}`]}>
+              <span class="standalone-icon" aria-hidden="true"><i class:list={["fa-solid", plan.icon]}></i></span>
+              <div class="standalone-sample">
+                <span>{details.exampleLabel}</span>
+                <strong>{details.exampleTitle}</strong>
+                <span class="standalone-sample-status">{details.exampleStatus}</span>
+              </div>
+              {plan.slug === "branded-client-portal" ? (
+                <svg viewBox="0 0 184 104" fill="none" focusable="false" aria-hidden="true" class="standalone-illustration">
+                  <rect x="36" y="9" width="136" height="82" rx="11" class="art-backplate" />
+                  <rect x="17" y="19" width="136" height="76" rx="11" class="art-surface" />
+                  <path d="M17 39h136" class="art-outline" />
+                  <circle cx="30" cy="29" r="2" class="art-blue" />
+                  <circle cx="38" cy="29" r="2" class="art-muted" />
+                  <circle cx="46" cy="29" r="2" class="art-muted" />
+                  <rect x="29" y="49" width="25" height="24" rx="6" class="art-tint" />
+                  <path d="m35 61 4 4 8-9" class="art-check" />
+                  <rect x="62" y="51" width="62" height="5" rx="2.5" class="art-blue" />
+                  <rect x="62" y="62" width="37" height="4" rx="2" class="art-muted" />
+                  <rect x="29" y="81" width="83" height="4" rx="2" class="art-tint" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 184 104" fill="none" focusable="false" aria-hidden="true" class="standalone-illustration">
+                  <path d="M92 41v13m-52 9v-9h104v9m-52-9v9" class="art-connector" />
+                  <rect x="66" y="7" width="52" height="35" rx="9" class="art-blue" />
+                  <rect x="76" y="18" width="32" height="4" rx="2" fill="white" />
+                  <rect x="76" y="27" width="21" height="3" rx="1.5" fill="white" opacity=".58" />
+                  <rect x="17" y="64" width="46" height="29" rx="7" class="art-surface" />
+                  <rect x="69" y="64" width="46" height="29" rx="7" class="art-surface" />
+                  <rect x="121" y="64" width="46" height="29" rx="7" class="art-surface" />
+                  <path d="M27 75h23m29 0h23m29 0h23M27 83h16m36 0h16m36 0h16" class="art-stripes" />
+                </svg>
+              )}
             </div>
-            {checkoutPath ? (
-              <a class="bgrd btn standalone-cta" href={checkoutPath} aria-label={plan.chooseLabel}>
-                Start 14-day free trial <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-              </a>
-            ) : (
-              <p class="standalone-unavailable mb-0">Not yet available</p>
-            )}
+            <div class="standalone-card-body">
+              <h3 id={headingId}>{plan.title}</h3>
+              <p class="standalone-description">{plan.description}</p>
+              <ul class="standalone-highlights">
+                {details.highlights.map((highlight) => (
+                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>{highlight}</span></li>
+                ))}
+              </ul>
+              <div class="standalone-rate">
+                <p class="standalone-price"><strong>£{plan.amountPence / 100}</strong> <span>{plan.unit}</span></p>
+                <span data-standalone-price={plan.amountPence} class="standalone-estimate" hidden aria-live="polite"></span>
+              </div>
+              {checkoutPath ? (
+                <a class="standalone-cta" href={checkoutPath} aria-labelledby={`${ctaId} ${headingId}`}>
+                  <span id={ctaId}>Start 14-day free trial</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              ) : (
+                <p class="standalone-unavailable">Not yet available</p>
+              )}
+            </div>
           </article>
         );
       })}
     </div>
+
+    {checkoutEnabled && (
+      <div class="standalone-trial">
+        <span class="standalone-trial-icon" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+        <p>Try either plan free for 14 days, no card required. After that, a paid subscription is required to keep using it. No automatic charge.</p>
+      </div>
+    )}
+    <p class="standalone-price-note" data-standalone-local-note hidden>Estimated local equivalent. Checkout charges in GBP. Your bank’s final conversion may differ.</p>
   </div>
 </section>
 <script>
@@ -47,14 +116,12 @@ const checkoutEnabled = process.env.CLEANMA_STANDALONE_PLANS_ENABLED === "true";
     function updateEstimates() {
       const { dataset, lang } = document.documentElement;
       let showNote = false;
-
       for (const node of estimateNodes) {
         const ref = getPriceReference(Number(node.dataset.standalonePrice), dataset.market, lang);
         showNote ||= ref.approximate;
         node.hidden = !ref.approximate;
         node.textContent = ref.approximate ? `≈ ${ref.formatted}` : "";
       }
-
       if (note) note.hidden = !showNote;
     }
 
@@ -65,57 +132,254 @@ const checkoutEnabled = process.env.CLEANMA_STANDALONE_PLANS_ENABLED === "true";
 </script>
 
 <style>
-  .standalone-plans { scroll-margin-top: 8rem; background: var(--bg); }
+  .standalone-plans {
+    --plans-blue: var(--pur, #1d4ed8);
+    scroll-margin-top: 8rem;
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
+    background: linear-gradient(180deg, var(--bg2, #f4f8fd), var(--bg, #fff) 90%);
+    border-block-start: 1px solid var(--bd, #e2e8f0);
+  }
+  .standalone-shell {
+    max-inline-size: 64rem;
+    margin-inline: auto;
+  }
+  .standalone-heading {
+    max-inline-size: 44rem;
+    margin: 0 auto clamp(1.5rem, 4vw, 2.5rem);
+    text-align: center;
+  }
+  .standalone-eyebrow {
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    padding: 0.34rem 0.72rem;
+    background: #eff6ff;
+    color: var(--plans-blue);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .standalone-eyebrow-dot {
+    inline-size: 0.4rem;
+    block-size: 0.4rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .standalone-heading h2 {
+    margin: 0.75rem 0 0.6rem;
+    color: var(--tx, #0f172a);
+    font-size: clamp(2rem, 5vw, 3.45rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+  .standalone-heading p {
+    margin: 0;
+    color: var(--tx2, #475569);
+    font-size: clamp(0.95rem, 2vw, 1.12rem);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
   .standalone-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(.75rem, 2.5vw, 1.5rem);
-    max-width: 58rem;
-    margin-inline: auto;
+    gap: clamp(0.9rem, 3vw, 1.5rem);
   }
   .standalone-card {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    padding: clamp(1.1rem, 3vw, 2rem);
+    min-inline-size: 0;
+    padding: clamp(0.62rem, 1.5vw, 0.9rem);
+    border: 1px solid var(--bd, #e2e8f0);
+    border-radius: 1.35rem;
+    background: var(--sf, #fff);
+    box-shadow: 0 12px 32px rgb(15 23 42 / 6%);
   }
-  .standalone-card h3 { font-size: clamp(1.15rem, 2vw, 1.55rem); color: var(--tx); margin-bottom: .65rem; }
-  .standalone-icon {
-    display: inline-grid;
-    place-items: center;
-    width: 2.3rem;
-    height: 2.3rem;
-    margin-bottom: .85rem;
-    background: color-mix(in srgb, var(--blu) 18%, var(--sf));
-    border: 1px solid var(--bd2);
-    border-radius: .6rem;
-    color: var(--tx);
+  .standalone-card:focus-within {
+    border-color: #93c5fd;
   }
-  .standalone-price-note, .standalone-description, .standalone-rate span,
-  .standalone-unavailable { color: var(--tx2); }
-  .standalone-description { line-height: 1.55; }
-  .standalone-rate {
-    border-top: 1px solid var(--bd2);
-    width: 100%;
-    margin-top: auto;
-    padding: .8rem 0 .75rem;
-  }
-  .standalone-rate strong { color: var(--tx); font-size: clamp(1.45rem, 3vw, 2rem); }
-  .standalone-rate span, .standalone-price-note, .standalone-unavailable { font-size: .88rem; }
-  .standalone-estimate:not([hidden]) { display: block; }
-  .standalone-cta {
-    min-height: 44px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
+  .standalone-art {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(4rem, 33%);
     align-items: center;
-    gap: .55rem;
+    gap: clamp(0.5rem, 1.35vw, 0.85rem);
+    min-block-size: clamp(6rem, 15vw, 8.3rem);
+    padding: 0.55rem clamp(0.7rem, 2vw, 1.25rem);
+    border: 1px solid #dbeafe;
+    border-radius: 0.94rem;
+    background:
+      radial-gradient(circle at 75% 50%, #dbeafe, transparent 72%),
+      #eff6ff;
   }
-  .standalone-cta:focus-visible {
-    outline: 2px solid var(--blu);
-    outline-offset: 4px;
+  .standalone-art--advanced-multi-branch {
+    background:
+      radial-gradient(circle at 75% 30%, #dbeafe, transparent 72%),
+      #f0f7ff;
   }
+  .standalone-icon,
+  .standalone-trial-icon {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    color: var(--plans-blue);
+    background: #fff;
+    border: 1px solid #bfdbfe;
+  }
+  .standalone-icon {
+    inline-size: clamp(2.6rem, 5vw, 3.4rem);
+    aspect-ratio: 1;
+    border-radius: 0.82rem;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 12px rgb(37 99 235 / 9%);
+  }
+  .standalone-sample {
+    display: grid;
+    gap: 0.25rem;
+    min-inline-size: 0;
+    color: #1e3a8a;
+    line-height: 1.28;
+  }
+  .standalone-sample > span:first-child {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+  }
+  .standalone-sample strong { color: var(--tx, #0f172a); font-size: 1rem; }
+  .standalone-sample-status {
+    justify-self: start;
+    border: 1px solid #bfdbfe;
+    border-radius: 0.42rem;
+    padding: 0.18rem 0.38rem;
+    background: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+  .standalone-illustration {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+  .art-backplate { fill: #dbeafe; stroke: #93c5fd; }
+  .art-surface { fill: #fff; stroke: #93c5fd; }
+  .art-outline { stroke: #dbeafe; }
+  .art-blue { fill: var(--blu, #2563eb); }
+  .art-muted { fill: #93c5fd; }
+  .art-tint { fill: #dbeafe; }
+  .art-check { stroke: var(--plans-blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .art-connector { stroke: #60a5fa; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .art-stripes { stroke: #93c5fd; stroke-width: 2; stroke-linecap: round; }
+  .standalone-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: clamp(0.78rem, 2.5vw, 1.35rem);
+    padding-block-end: clamp(0.55rem, 2vw, 1.05rem);
+  }
+  .standalone-card h3 {
+    margin: 0 0 0.6rem;
+    color: var(--tx, #0f172a);
+    font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .standalone-description {
+    margin: 0 0 0.85rem;
+    color: var(--tx2, #475569);
+    font-size: 0.97rem;
+    line-height: 1.6;
+  }
+  .standalone-highlights {
+    display: grid;
+    gap: 0.42rem;
+    padding: 0;
+    margin: 0 0 1.15rem;
+    color: var(--tx, #0f172a);
+    font-size: 0.85rem;
+    line-height: 1.48;
+    list-style: none;
+  }
+  .standalone-highlights li { display: flex; align-items: baseline; gap: 0.5rem; }
+  .standalone-highlights i { flex: none; color: var(--plans-blue); font-size: 0.75rem; }
+  .standalone-rate {
+    margin-block-start: auto;
+    padding-block: 1rem;
+    border-block-start: 1px solid var(--bd, #e2e8f0);
+  }
+  .standalone-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.5rem;
+    margin: 0;
+    line-height: 1.12;
+  }
+  .standalone-price strong {
+    color: var(--tx, #0f172a);
+    font-size: clamp(2.25rem, 5.2vw, 3.15rem);
+    font-weight: 700;
+    letter-spacing: -0.07em;
+    font-variant-numeric: tabular-nums;
+  }
+  .standalone-price span,
+  .standalone-estimate,
+  .standalone-unavailable,
+  .standalone-price-note {
+    color: var(--tx2, #475569);
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+  .standalone-estimate:not([hidden]) { display: block; margin-block-start: 0.35rem; }
+  .standalone-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-block-size: 3rem;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    background: var(--plans-blue);
+    color: #fff;
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+  }
+  .standalone-cta:hover { background: #1e40af; color: #fff; }
+  .standalone-cta:focus-visible { outline: 2px solid var(--plans-blue); outline-offset: 4px; }
+  .standalone-trial {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-inline-size: 48rem;
+    margin: 1.15rem auto 0;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid #dbeafe;
+    border-radius: 0.92rem;
+    background: #eff6ff;
+    color: #1e3a8a;
+  }
+  .standalone-trial-icon {
+    inline-size: 1.65rem;
+    block-size: 1.65rem;
+    border-radius: 50%;
+    font-size: 0.72rem;
+  }
+  .standalone-trial p { margin: 0; font-size: 0.86rem; line-height: 1.52; }
+  .standalone-price-note { margin: 0.7rem auto 0; text-align: center; }
+
   @media (max-width: 47.99em) {
     .standalone-grid { grid-template-columns: minmax(0, 1fr); }
+    .standalone-trial { align-items: flex-start; }
+  }
+  @media (max-width: 24em) {
+    .standalone-art { grid-template-columns: auto minmax(0, 1fr); }
+    .standalone-illustration { display: none; }
   }
 </style>
