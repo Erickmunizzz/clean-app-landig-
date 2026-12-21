@@ -8,7 +8,7 @@ const source = JSON.parse(await readFile(new URL("home.en.json", folder)));
 const packs = (await readdir(folder)).filter(name => name.startsWith("home.") && name !== "home.en.json");
 
 test("home catalogues contain one non-empty translation per source string", async () => {
-  assert.equal(source.length, 286);
+  assert.equal(source.length, 288);
   assert(source.every(({ id }, i) => id === i + 1));
   for (const name of packs) {
     const messages = JSON.parse(await readFile(new URL(name, folder)));
