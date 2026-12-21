@@ -7,13 +7,21 @@ const planDetails = {
     exampleLabel: "Example visit",
     exampleTitle: "Office clean",
     exampleStatus: "Scheduled",
-    highlights: ["Publish upcoming and completed visits", "Share revocable customer links"],
+    highlights: [
+      "Show visits with your own logo and colours",
+      "Publish upcoming and completed visits",
+      "Share revocable, 7-day customer links",
+    ],
   },
   "advanced-multi-branch": {
     exampleLabel: "Example branch",
     exampleTitle: "Manchester",
     exampleStatus: "2 teams · 6 upcoming visits",
-    highlights: ["Delegate scheduling to branch managers", "See branch teams and upcoming visits in one overview"],
+    highlights: [
+      "Delegate scheduling to branch managers",
+      "Keep customers and teams organised by branch",
+      "See branch teams and upcoming visits in one overview",
+    ],
   },
 } as const;
 ---
@@ -37,7 +45,15 @@ const planDetails = {
         return (
           <article class="standalone-card" aria-labelledby={headingId}>
             <div class:list={["standalone-art", `standalone-art--${plan.slug}`]}>
-              <span class="standalone-icon" aria-hidden="true"><i class:list={["fa-solid", plan.icon]}></i></span>
+              <span class="standalone-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" focusable="false" class="standalone-line-icon">
+                  {plan.slug === "branded-client-portal" ? (
+                    <path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm-1 4h18m-14 5h4m-4 2h8" />
+                  ) : (
+                    <path d="M9 3h6v5H9zM3 16h6v5H3zm12 0h6v5h-6zM12 8v4m-6 4v-4h12v4" />
+                  )}
+                </svg>
+              </span>
               <div class="standalone-sample">
                 <span>{details.exampleLabel}</span>
                 <strong>{details.exampleTitle}</strong>
@@ -75,7 +91,10 @@ const planDetails = {
               <p class="standalone-description">{plan.description}</p>
               <ul class="standalone-highlights">
                 {details.highlights.map((highlight) => (
-                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>{highlight}</span></li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true" class="standalone-line-icon"><path d="m5 12 4 4L19 6" /></svg>
+                    <span>{highlight}</span>
+                  </li>
                 ))}
               </ul>
               <div class="standalone-rate">
@@ -85,7 +104,7 @@ const planDetails = {
               {checkoutPath ? (
                 <a class="standalone-cta" href={checkoutPath} aria-labelledby={`${ctaId} ${headingId}`}>
                   <span id={ctaId}>Start 14-day free trial</span>
-                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  <svg viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true" class="standalone-line-icon"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
                 </a>
               ) : (
                 <p class="standalone-unavailable">Not yet available</p>
@@ -98,7 +117,9 @@ const planDetails = {
 
     {checkoutEnabled && (
       <div class="standalone-trial">
-        <span class="standalone-trial-icon" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+        <span class="standalone-trial-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" focusable="false" class="standalone-line-icon"><path d="m5 12 4 4L19 6" /></svg>
+        </span>
         <p>Try either plan free for 14 days, no card required. After that, a paid subscription is required to keep using it. No automatic charge.</p>
       </div>
     )}
@@ -234,6 +255,15 @@ const planDetails = {
     font-size: 1.15rem;
     box-shadow: 0 4px 12px rgb(37 99 235 / 9%);
   }
+  .standalone-line-icon {
+    inline-size: 1em;
+    block-size: 1em;
+    flex: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
   .standalone-sample {
     display: grid;
     gap: 0.25rem;
@@ -303,8 +333,8 @@ const planDetails = {
     line-height: 1.48;
     list-style: none;
   }
-  .standalone-highlights li { display: flex; align-items: baseline; gap: 0.5rem; }
-  .standalone-highlights i { flex: none; color: var(--plans-blue); font-size: 0.75rem; }
+  .standalone-highlights li { display: flex; align-items: flex-start; gap: 0.5rem; }
+  .standalone-highlights svg { margin-block-start: 0.24em; color: var(--plans-blue); font-size: 0.85rem; }
   .standalone-rate {
     margin-block-start: auto;
     padding-block: 1rem;
@@ -339,7 +369,7 @@ const planDetails = {
     align-items: center;
     justify-content: center;
     gap: 0.65rem;
-    min-block-size: 3rem;
+    min-block-size: max(48px, 3rem);
     padding: 0.6rem 0.85rem;
     border: 1px solid transparent;
     border-radius: 0.75rem;
