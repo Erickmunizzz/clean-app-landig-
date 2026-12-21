@@ -1,0 +1,121 @@
+---
+import { standaloneCheckoutPath, standalonePlans } from "../../lib/standalone-plans.mjs";
+const checkoutEnabled = process.env.CLEANMA_STANDALONE_PLANS_ENABLED === "true";
+---
+<section id="standalone-plans" class="sp standalone-plans" aria-labelledby="standalone-plans-title">
+  <div class="container">
+    <header class="text-center mb-4">
+      <span class="slbl">Separate subscriptions</span>
+      <h2 id="standalone-plans-title" class="stitle">Standalone plans</h2>
+      <p class="ssub mx-auto">Choose either monthly plan on its own. No Starter, Growth or Scale subscription required.</p>
+    </header>
+    {checkoutEnabled && <p class="standalone-price-note text-center mx-auto">Try either plan free for 14 days, no card required. After that, a paid subscription is required to keep using it. No automatic charge.</p>}
+    <p class="standalone-price-note text-center mx-auto" data-standalone-local-note hidden>Estimated local equivalent. Checkout charges in GBP. Your bank’s final conversion may differ.</p>
+    <div class="standalone-grid">
+      {standalonePlans.map((plan) => {
+        const checkoutPath = standaloneCheckoutPath(plan.slug, checkoutEnabled);
+        return (
+          <article class="pcard standalone-card" aria-labelledby={`standalone-title-${plan.slug}`}>
+            <span class="standalone-icon" aria-hidden="true"><i class:list={["fa-solid", plan.icon]}></i></span>
+            <h3 id={`standalone-title-${plan.slug}`}>{plan.title}</h3>
+            <p class="standalone-description">{plan.description}</p>
+            <div class="standalone-rate">
+              <p class="mb-0"><strong>£{plan.amountPence / 100}</strong> <span>{plan.unit}</span></p>
+              <span data-standalone-price={plan.amountPence} class="standalone-estimate" hidden aria-live="polite"></span>
+            </div>
+            {checkoutPath ? (
+              <a class="bgrd btn standalone-cta" href={checkoutPath} aria-label={plan.chooseLabel}>
+                Start 14-day free trial <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            ) : (
+              <p class="standalone-unavailable mb-0">Not yet available</p>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+<script>
+  import { getPriceReference } from "../../lib/market-localisation.mjs";
+
+  const section = document.getElementById("standalone-plans");
+  if (section) {
+    const estimateNodes = section.querySelectorAll<HTMLElement>("[data-standalone-price]");
+    const note = section.querySelector<HTMLElement>("[data-standalone-local-note]");
+
+    function updateEstimates() {
+      const { dataset, lang } = document.documentElement;
+      let showNote = false;
+
+      for (const node of estimateNodes) {
+        const ref = getPriceReference(Number(node.dataset.standalonePrice), dataset.market, lang);
+        showNote ||= ref.approximate;
+        node.hidden = !ref.approximate;
+        node.textContent = ref.approximate ? `≈ ${ref.formatted}` : "";
+      }
+
+      if (note) note.hidden = !showNote;
+    }
+
+    document.addEventListener("cleanma:market-change", updateEstimates);
+    document.addEventListener("cleanma:home-language-change", updateEstimates);
+    updateEstimates();
+  }
+</script>
+
+<style>
+  .standalone-plans { scroll-margin-top: 8rem; background: var(--bg); }
+  .standalone-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(.75rem, 2.5vw, 1.5rem);
+    max-width: 58rem;
+    margin-inline: auto;
+  }
+  .standalone-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(1.1rem, 3vw, 2rem);
+  }
+  .standalone-card h3 { font-size: clamp(1.15rem, 2vw, 1.55rem); color: var(--tx); margin-bottom: .65rem; }
+  .standalone-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    margin-bottom: .85rem;
+    background: color-mix(in srgb, var(--blu) 18%, var(--sf));
+    border: 1px solid var(--bd2);
+    border-radius: .6rem;
+    color: var(--tx);
+  }
+  .standalone-price-note, .standalone-description, .standalone-rate span,
+  .standalone-unavailable { color: var(--tx2); }
+  .standalone-description { line-height: 1.55; }
+  .standalone-rate {
+    border-top: 1px solid var(--bd2);
+    width: 100%;
+    margin-top: auto;
+    padding: .8rem 0 .75rem;
+  }
+  .standalone-rate strong { color: var(--tx); font-size: clamp(1.45rem, 3vw, 2rem); }
+  .standalone-rate span, .standalone-price-note, .standalone-unavailable { font-size: .88rem; }
+  .standalone-estimate:not([hidden]) { display: block; }
+  .standalone-cta {
+    min-height: 44px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .55rem;
+  }
+  .standalone-cta:focus-visible {
+    outline: 2px solid var(--blu);
+    outline-offset: 4px;
+  }
+  @media (max-width: 47.99em) {
+    .standalone-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

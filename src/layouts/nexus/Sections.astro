@@ -5,6 +5,8 @@ import CleanerApp from "./CleanerApp.astro";
 import Integrations from "./Integrations.astro";
 import Pricing from "./Pricing.astro";
 import AddOns from "./AddOns.astro";
+import StandalonePlans from "./StandalonePlans.astro";
+const standaloneEnabled = process.env.CLEANMA_STANDALONE_PLANS_ENABLED === "true";
 import Testimonials from "./Testimonials.astro";
 import Faq from "./Faq.astro";
 import Cta from "./Cta.astro";
@@ -19,6 +21,7 @@ import HomeLocalisation from "./HomeLocalisation.astro";
 <CleanerApp />
 <Integrations />
 <Pricing />
+{standaloneEnabled && <StandalonePlans />}
 <AddOns />
 <Testimonials />
 <Faq />
