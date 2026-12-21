@@ -1,4 +1,6 @@
 ---
+import { reportConfig } from "../../lib/custom-report-checkout.mjs";
+const reportCheckout = reportConfig(process.env);
 const contactEmail = "contact@cleanmaapp.com";
 
 const extras = [
@@ -23,6 +25,7 @@ const extras = [
   {
     title: "Custom Reporting",
     icon: "fa-chart-column",
+    isCustomReport: true,
     description: "Before paying, email contact@cleanmaapp.com with what you want the report to show, the date range and any sites to include. Please don’t attach customer files to your first email. We’ll confirm what’s included and when we can deliver before you pay, then email the finished report.",
     status: "One-off service",
     action: "Request a report",
@@ -76,9 +79,17 @@ const extras = [
           <h3>{extra.title}</h3>
           <p>{extra.description}</p>
           <p class="extra-price"><strong>{extra.price}</strong> <span>{extra.pricingUnit}</span></p>
-          <a class="extra-link" href="#extras-contact" data-extra-enquiry={extra.title} aria-label={`${extra.action}: ${extra.title}`}>
-            {extra.action} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
+          {extra.isCustomReport && reportCheckout ? (
+            <form method="post" action={reportCheckout.requestPath} class="extra-checkout">
+              <button type="submit" class="extra-link" aria-label="Pay securely: Custom Reporting">
+                Pay securely <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </form>
+          ) : (
+            <a class="extra-link" href="#extras-contact" data-extra-enquiry={extra.title} aria-label={`${extra.action}: ${extra.title}`}>
+              {extra.action} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          )}
         </article>
       ))}
     </div>
@@ -233,6 +244,15 @@ const extras = [
     align-items: center;
     gap: .6rem;
     min-height: 44px;
+  }
+
+  .extra-checkout {
+    margin-top: auto;
+  }
+
+  .extra-checkout button {
+    text-align: left;
+    cursor: pointer;
   }
 
   .extra-button:focus-visible,
