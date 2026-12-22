@@ -1,5 +1,25 @@
 ---
 const contactEmail = "contact@cleanmaapp.com";
+const websiteFields = [
+  { key: "colours", label: "Brand colours", kind: "text", hint: "For example: navy and white, or “recommend a palette”." },
+  { key: "logo", label: "Logo", kind: "text", hint: "Tell us if you have a logo, share its public link, or say you need one. No upload required." },
+  { key: "pages", label: "Pages and changes you want", kind: "textarea", hint: "For example: Home, Services, About and Get a Quote." },
+];
+const briefs = [
+  { id: "website-refresh-brief", title: "Website Refresh", fields: [
+    { key: "website", label: "Current website URL", kind: "url", hint: "Use the public website link, starting with https:// or http://." },
+    ...websiteFields,
+  ] },
+  { id: "website-build-brief", title: "Build a New Site", fields: websiteFields.map(field =>
+    field.key === "pages" ? { ...field, label: "Pages and features you need" } : field),
+  },
+  { id: "custom-report-brief", title: "Custom Reporting", fields: [
+    { key: "purpose", label: "What should the report show?", kind: "textarea", hint: "Tell us which question the report needs to answer. Do not include customer or employee records." },
+    { key: "period_start", label: "Start date", kind: "date", hint: "" },
+    { key: "period_end", label: "End date", kind: "date", hint: "" },
+    { key: "sites", label: "Sites to include", kind: "text", hint: "Use site names, or write “All sites”." },
+  ] },
+];
 
 const standaloneEnabled = process.env.CLEANMA_STANDALONE_PLANS_ENABLED === "true";
 const extras = [
@@ -24,11 +44,12 @@ const extras = [
   {
     title: "Custom Reporting",
     icon: "fa-chart-column",
-    description: "Before paying, email contact@cleanmaapp.com with what you want the report to show, the date range and any sites to include. Please don’t attach customer files to your first email. We’ll confirm what’s included and when we can deliver before you pay, then email the finished report.",
+    description: "Tell us what you want the report to show, the date range and which sites to include. We’ll confirm scope and timing before you pay. Please don’t include customer files in your first enquiry.",
     status: "One-off service",
     action: "Request a report",
     price: "£49",
     pricingUnit: "per report · one-off",
+    briefId: "custom-report-brief",
   },
 ].filter((extra) => !standaloneEnabled || extra.status !== "Planned add-on");
 ---
@@ -47,13 +68,16 @@ const extras = [
         <p>Give your cleaning business a modern, mobile-friendly site that makes it easy to see what you clean, where you work and how to request a quote.</p>
         <p class="website-brief">Tell us how you’d like your site to look. Share your logo, colours, example sites and any changes or animations you have in mind. We’ll design around your brief and agree what’s included before we start.</p>
         <dl class="website-rates">
-          <div><dt>Refresh an existing site</dt><dd><strong>From £299</strong></dd></div>
-          <div><dt>Build a new site</dt><dd><strong>From £499</strong></dd></div>
+          <div>
+            <dt>Refresh an existing site</dt><dd><strong>From £299</strong></dd>
+            <dd><a class="bgrd btn extra-button" href="#website-refresh-brief" data-brief-target="website-refresh-brief">Website Refresh</a></dd>
+          </div>
+          <div>
+            <dt>Build a new site</dt><dd><strong>From £499</strong></dd>
+            <dd><a class="bgrd btn extra-button" href="#website-build-brief" data-brief-target="website-build-brief">Build a New Site</a></dd>
+          </div>
         </dl>
         <p class="price-note">One-off project prices. We agree the scope and final quote before work starts. Hosting and domain renewals are separate, if needed.</p>
-        <a class="bgrd btn extra-button" href="#extras-contact" data-extra-enquiry="Website Design & Refresh">
-          Request a website quote <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
       </div>
 
       <div class="website-art" aria-hidden="true">
@@ -77,10 +101,50 @@ const extras = [
           <h3>{extra.title}</h3>
           <p>{extra.description}</p>
           <p class="extra-price"><strong>{extra.price}</strong> <span>{extra.pricingUnit}</span></p>
-          <a class="extra-link" href="#extras-contact" data-extra-enquiry={extra.title} aria-label={`${extra.action}: ${extra.title}`}>
-            {extra.action} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
+          {extra.briefId ? (
+            <a class="bgrd btn extra-button" href={`#${extra.briefId}`} data-brief-target={extra.briefId}>
+              Custom Reporting <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          ) : (
+            <a class="extra-link" href="#extras-contact" data-extra-enquiry={extra.title} aria-label={`${extra.action}: ${extra.title}`}>
+              {extra.action} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          )}
         </article>
+      ))}
+    </div>
+
+    <div class="extras-briefs" aria-label="Service briefs">
+      {briefs.map((brief) => (
+        <details id={brief.id} class="extras-brief">
+          <summary>{brief.title} brief</summary>
+          <p>Complete each field before opening an email draft. You choose whether to send it. There’s no payment at this stage.</p>
+          <form data-extra-brief={brief.title} data-contact-email={contactEmail} action={`mailto:${contactEmail}`} method="post" enctype="text/plain">
+            <div class="extras-brief-fields">
+              {brief.fields.map((field) => {
+                const id = `${brief.id}-${field.key}`;
+                return (
+                  <div class:list={["extras-brief-field", { "extras-brief-wide": field.kind === "textarea" }]}>
+                    <label for={id}>{field.label} <span aria-hidden="true">*</span></label>
+                    {field.kind === "textarea" ? (
+                      <textarea id={id} name={field.key} data-brief-label={field.label} required rows="3" maxlength="600" aria-describedby={field.hint ? `${id}-hint` : undefined}></textarea>
+                    ) : (
+                      <input id={id} name={field.key} type={field.kind} data-brief-label={field.label}
+                        required maxlength={field.kind === "date" ? undefined : 180} aria-describedby={field.hint ? `${id}-hint` : undefined} />
+                    )}
+                    {field.hint && <small id={`${id}-hint`}>{field.hint}</small>}
+                  </div>
+                );
+              })}
+            </div>
+            <div class="extras-brief-actions">
+              <button class="bgrd btn extra-button" type="submit">Open email draft</button>
+              <button class="extra-button extras-copy-brief" type="submit" data-brief-copy hidden>Copy brief instead</button>
+            </div>
+            <textarea class="extras-brief-manual" aria-label="Prepared enquiry text" rows="5" readonly hidden></textarea>
+            <p class="extras-copy-status" role="status" aria-live="polite"></p>
+          </form>
+        </details>
       ))}
     </div>
 
@@ -108,6 +172,74 @@ const extras = [
   const copy = contact?.querySelector<HTMLButtonElement>("[data-extras-copy]");
   const status = contact?.querySelector<HTMLElement>(".extras-copy-status");
   const context = contact?.querySelector<HTMLElement>("[data-enquiry-context]");
+
+  if (extras) {
+    for (const link of extras.querySelectorAll<HTMLAnchorElement>("[data-brief-target]")) {
+      link.addEventListener("click", () => {
+        const target = document.getElementById(link.dataset.briefTarget || "");
+        if (target instanceof HTMLDetailsElement) {
+          target.open = true;
+          target.querySelector("summary")?.focus({ preventScroll: true });
+        }
+      });
+    }
+    for (const form of extras.querySelectorAll<HTMLFormElement>("form[data-extra-brief]")) {
+      const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-brief-label]")];
+      const output = form.querySelector<HTMLTextAreaElement>(".extras-brief-manual");
+      const message = form.querySelector<HTMLElement>(".extras-copy-status");
+      const copyBrief = form.querySelector<HTMLButtonElement>("[data-brief-copy]");
+      if (!output || !message || !copyBrief) continue;
+      copyBrief.hidden = false;
+      form.addEventListener("input", () => {
+        for (const field of fields) field.setCustomValidity("");
+        output.hidden = true;
+        message.textContent = "";
+      });
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const title = form.dataset.extraBrief;
+        const email = form.dataset.contactEmail;
+        if (!title || !email) return;
+        for (const field of fields) {
+          field.setCustomValidity(field.value.trim() ? "" : "Complete this field before preparing your brief.");
+        }
+        const website = fields.find((field) => field.name === "website");
+        if (website?.value && !/^https?:\/\//i.test(website.value.trim())) {
+          website.setCustomValidity("Enter a public website address starting with https:// or http://.");
+        }
+        const start = fields.find((field) => field.name === "period_start");
+        const end = fields.find((field) => field.name === "period_end");
+        if (start?.value && end?.value && end.value < start.value) {
+          end.setCustomValidity("End date must be on or after the start date.");
+        }
+        if (!form.reportValidity()) return;
+        const body = fields.map((field) => `${field.dataset.briefLabel}: ${field.value.trim()}`).join("\r\n");
+        output.value = `To: ${email}\nSubject: CleanMa enquiry: ${title}\n\n${body}`;
+        if (event.submitter === copyBrief) {
+          try {
+            await navigator.clipboard.writeText(output.value);
+            message.textContent = "Brief copied. Paste it into an email to CleanMa when you’re ready.";
+          } catch {
+            output.hidden = false;
+            output.focus();
+            output.select();
+            message.textContent = "Copy the selected brief and paste it into your email.";
+          }
+          return;
+        }
+        const draft = `mailto:${email}?subject=${encodeURIComponent(`CleanMa enquiry: ${title}`)}&body=${encodeURIComponent(body)}`;
+        if (draft.length > 1800) {
+          output.hidden = false;
+          output.focus();
+          output.select();
+          message.textContent = "Your brief is too long for an email draft link. Copy the selected text and paste it into your email.";
+          return;
+        }
+        message.textContent = "If your email app doesn’t open, use Copy brief instead. Nothing has been sent.";
+        window.location.href = draft;
+      });
+    }
+  }
 
   if (extras && contact && address instanceof HTMLInputElement && copy && status && context) {
     copy.hidden = false;
@@ -324,6 +456,31 @@ const extras = [
   .extra-price strong { font-size: 1.2rem; color: var(--tx); }
   .extra-card .extra-link { margin-top: 0; }
 
+  .website-rates .extra-button { margin-top: .35rem; justify-content: center; width: 100%; font-size: .86rem; text-align: center; }
+  .extras-briefs { display: grid; gap: .75rem; margin-top: 1.25rem; }
+  .extras-brief {
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border: 1px solid var(--bd2);
+    border-radius: 1rem;
+    background: var(--sf);
+    scroll-margin-top: 11rem;
+  }
+  .extras-brief summary { font-weight: 700; cursor: pointer; }
+  .extras-brief summary:focus-visible { outline: 2px solid var(--blu); outline-offset: 4px; }
+  .extras-brief p, .extras-brief-field small { color: var(--tx2); }
+  .extras-brief > p { margin-block: .6rem 1rem; }
+  .extras-brief-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1rem; }
+  .extras-brief-field { display: grid; align-content: start; gap: .35rem; min-width: 0; }
+  .extras-brief-wide { grid-column: 1 / -1; }
+  .extras-brief-field label { font-weight: 600; }
+  .extras-brief-field input, .extras-brief-field textarea, .extras-brief-manual {
+    width: 100%; min-width: 0; min-height: 44px; padding: .5rem .65rem;
+    border: 1px solid var(--bd2); border-radius: .6rem; background: var(--bg); color: var(--tx);
+  }
+  .extras-brief-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: .75rem .25rem; }
+  .extras-copy-brief { border: 1px solid var(--bd2); border-radius: .6rem; padding-inline: .75rem; }
+  .extras-copy-brief[hidden], .extras-brief-manual[hidden] { display: none; }
+
   .extras-contact {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -373,7 +530,7 @@ const extras = [
   }
 
   @media (max-width: 767px) {
-    .extras-grid, .extras-contact { grid-template-columns: minmax(0, 1fr); }
+    .extras-grid, .extras-contact, .extras-brief-fields, .website-rates { grid-template-columns: minmax(0, 1fr); }
   }
 
   @media (prefers-reduced-motion: reduce) {
