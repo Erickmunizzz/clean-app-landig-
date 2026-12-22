@@ -6,7 +6,7 @@ export const standalonePlans = Object.freeze([
     description: "Give your customers a portal with your own logo and colours to see upcoming visits and completed work.",
     benefits: Object.freeze([
       "Show before-and-after photos in your own branded portal.",
-      "Share recorded proof of service and monthly visit PDFs.",
+      "Share recorded proof of service and download monthly visit PDFs in seconds.",
       "Collect feedback and service requests in one client inbox.",
       "Keep documents and visits behind revocable customer links.",
     ]),
