@@ -1,0 +1,232 @@
+---
+import Base from "@/layouts/Base.astro";
+
+export function getStaticPaths() {
+const websiteFields = [
+  { key: "site_name", label: "Website name", kind: "text", hint: "Use the name you want visitors to see." },
+  { key: "colours", label: "Brand colours", kind: "text", hint: "For example: navy and white, or “recommend a palette”." },
+  { key: "logo", label: "Logo", kind: "text", hint: "Tell us if you have a logo, share its public link, or say you need one. No upload required." },
+  { key: "pages", label: "Pages and changes you want", kind: "textarea", hint: "For example: Home, Services, About and Get a Quote." },
+];
+const briefs = [
+  { id: "website-refresh-brief", service: "website-modernisation", title: "Website Refresh", price: "From £299", intro: "Modernise your existing cleaning website without starting over.", fields: [
+    { key: "website", label: "Current website URL", kind: "url", hint: "Use the public website link, starting with https:// or http://." },
+    ...websiteFields,
+  ] },
+  { id: "website-build-brief", service: "new-website", title: "Build a New Site", price: "From £499", intro: "Get a mobile-friendly website for your cleaning business.", fields: websiteFields.map(field =>
+    field.key === "pages" ? { ...field, label: "Pages and features you need" } : field),
+  },
+  { id: "custom-report-brief", service: "custom-reporting", title: "Custom Reporting", price: "£49", intro: "Get a tailored report for the dates and sites that matter to you.", fields: [
+    { key: "purpose", label: "What should the report show?", kind: "textarea", hint: "Tell us which question the report needs to answer. Do not include customer or employee records." },
+    { key: "period_start", label: "Start date", kind: "date", hint: "" },
+    { key: "period_end", label: "End date", kind: "date", hint: "" },
+    { key: "sites", label: "Sites to include", kind: "text", hint: "Use site names, or write “All sites”." },
+  ] },
+];
+
+  return briefs.map(brief => ({ params: { service: brief.service }, props: { brief } }));
+}
+
+const { brief } = Astro.props;
+const contactEmail = "contact@cleanmaapp.com";
+---
+<Base title={brief.title + " | CleanMa"} description={brief.intro} canonical={`https://cleanmaapp.com/plans/${brief.service}`}>
+  <section class="service-shell" aria-labelledby="service-title">
+    <div class="service-wrap">
+      <a class="service-back" href="/#add-ons">← Back to optional extras</a>
+      <div class="service-grid">
+        <header class="service-overview">
+          <p class="service-tag">CleanMa optional extra</p>
+          <h1 id="service-title">{brief.title}</h1>
+          <p>{brief.intro}</p>
+          <p class="service-price"><strong>{brief.price}</strong> <span>· One-off service</span></p>
+          <ol class="service-steps">
+            <li><strong>1.</strong> Tell us what you need</li>
+            <li><strong>2.</strong> Review and pay on Stripe</li>
+          </ol>
+        </header>
+        <div id="service-form" class="service-form">
+          <h2>Tell us what you need</h2>
+          <p>Fill in the required fields. We’ll save your brief before opening Stripe if payment is available. Please don’t include passwords or payment details.</p>
+          <noscript><p>Turn on JavaScript to submit your brief and continue, or email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p></noscript>
+          <form data-extra-brief={brief.title} data-service={brief.service} data-contact-email={contactEmail} action={`mailto:${contactEmail}`} method="post" enctype="text/plain">
+            <div class="extras-brief-fields">
+              <div class="extras-brief-field"><label for={`${brief.id}-email`}>Your email <span aria-hidden="true">*</span></label>
+                <input type="email" id={`${brief.id}-email`} name="email" autocomplete="email" maxlength="254" required />
+              </div>
+              {brief.fields.map((field) => {
+                const id = `${brief.id}-${field.key}`;
+                return (
+                  <div class:list={["extras-brief-field", { "extras-brief-wide": field.kind === "textarea" }]}>
+                    <label for={id}>{field.label} <span aria-hidden="true">*</span></label>
+                    {field.kind === "textarea" ? (
+                      <textarea id={id} name={field.key} data-brief-label={field.label} required rows="3" maxlength="600" aria-describedby={field.hint ? `${id}-hint` : undefined}></textarea>
+                    ) : (
+                      <input id={id} name={field.key} type={field.kind} data-brief-label={field.label}
+                        required maxlength={field.kind === "date" ? undefined : 180} aria-describedby={field.hint ? `${id}-hint` : undefined} />
+                    )}
+                    {field.hint && <small id={`${id}-hint`}>{field.hint}</small>}
+                  </div>
+                );
+              })}
+            </div>
+            <div class="extras-brief-actions">
+              <button class="bgrd btn extra-button" type="submit" data-send-brief disabled>Save brief and continue</button>
+              <button class="extra-button extras-copy-brief" type="submit" data-brief-copy hidden>Copy brief instead</button>
+            </div>
+            <textarea class="extras-brief-manual" aria-label="Prepared enquiry text" rows="5" readonly hidden></textarea>
+            <p class="extras-copy-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  const extras = document.getElementById("service-form");
+  if (extras) {
+    const servicePrices: Promise<Record<string, number>> = fetch("/api/standalone-billing", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "public_service_catalog" }),
+    }).then(async response => {
+      if (!response.ok) return {};
+      const value = await response.json();
+      return value.prices && typeof value.prices === "object" ? value.prices as Record<string, number> : {};
+    }).catch(() => ({}));
+    for (const form of extras.querySelectorAll<HTMLFormElement>("form[data-extra-brief]")) {
+      const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-brief-label]")];
+      const output = form.querySelector<HTMLTextAreaElement>(".extras-brief-manual");
+      const message = form.querySelector<HTMLElement>(".extras-copy-status");
+      const copyBrief = form.querySelector<HTMLButtonElement>("[data-brief-copy]");
+      const submitBrief = form.querySelector<HTMLButtonElement>("[data-send-brief]");
+      const contact = form.querySelector<HTMLInputElement>("input[name=email]");
+      const service = form.dataset.service;
+      if (!output || !message || !copyBrief || !submitBrief || !contact || !service) continue;
+      let currentPrice: number | undefined;
+      let requestId: string | undefined;
+      let busy = false;
+      let saved = false;
+      void servicePrices.then(prices => {
+        if (Number.isSafeInteger(prices[service]) && Number(prices[service]) > 0) {
+          currentPrice = Number(prices[service]);
+          submitBrief.textContent = "Save brief and open Stripe · " + new Intl.NumberFormat("en-GB", {style:"currency",currency:"GBP"}).format(currentPrice / 100);
+        }
+      });
+      copyBrief.hidden = false;
+      submitBrief.disabled = false;
+      form.addEventListener("input", () => {
+        for (const field of fields) field.setCustomValidity("");
+        output.hidden = true;
+        if (!saved) message.textContent = "";
+      });
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const title = form.dataset.extraBrief;
+        const email = form.dataset.contactEmail;
+        if (!title || !email || busy) return;
+        for (const field of fields) {
+          field.setCustomValidity(field.value.trim() ? "" : "Complete this field before preparing your brief.");
+        }
+        const website = fields.find((field) => field.name === "website");
+        if (website?.value && !/^https?:\/\//i.test(website.value.trim())) {
+          website.setCustomValidity("Enter a public website address starting with https:// or http://.");
+        }
+        const start = fields.find((field) => field.name === "period_start");
+        const end = fields.find((field) => field.name === "period_end");
+        if (start?.value && end?.value && end.value < start.value) {
+          end.setCustomValidity("End date must be on or after the start date.");
+        }
+        if (!form.reportValidity()) return;
+        const websiteName = fields.find(field => field.name === "site_name");
+        const orderedFields = websiteName ? [websiteName, ...fields.filter(field => field !== websiteName)] : fields;
+        const body = orderedFields.map((field) => `${field.dataset.briefLabel}: ${field.value.trim()}`).join("\r\n");
+        if (body.length > 1150) {
+          message.textContent = "Your brief is too long. Shorten it to 1,150 characters so it can be saved.";
+          return;
+        }
+        output.value = `To: ${email}\nSubject: CleanMa enquiry: ${title}\n\n${body}`;
+        if (event.submitter === copyBrief) {
+          try {
+            await navigator.clipboard.writeText(output.value);
+            message.textContent = "Brief copied. Paste it into an email to CleanMa when you’re ready.";
+          } catch {
+            output.hidden = false;
+            output.focus();
+            output.select();
+            message.textContent = "Copy the selected brief and paste it into your email.";
+          }
+          return;
+        }
+        if (saved) return;
+        busy = true;
+        submitBrief.disabled = true;
+        message.textContent = "Saving your brief…";
+        requestId ||= crypto.randomUUID();
+        try {
+          const response = await fetch("/api/standalone-billing", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "public_service_submit", service, requestId, email: contact.value.trim(),
+              website: website?.value.trim().split(/[?#]/,1)[0] || null, brief: body, ...(currentPrice === undefined ? {} : {amount:currentPrice}),
+            }),
+          });
+          const result = await response.json();
+          if (!response.ok || result.saved !== true || typeof result.reference !== "string") throw new Error();
+          if (typeof result.url === "string" && result.payment === "available") {
+            const checkout = new URL(result.url);
+            if (checkout.origin !== "https://checkout.stripe.com") throw new Error();
+            saved = true;
+            message.textContent = "Brief saved. Opening Stripe…";
+            window.location.assign(checkout.href);
+            return;
+          }
+          if (result.payment === "processing") {
+            message.textContent = "Brief saved (" + result.reference + "). Checkout is still preparing. Select the button again to resume.";
+            return;
+          }
+          saved = true;
+          message.textContent = "Brief saved (" + result.reference + "). No payment has been taken. CleanMa will confirm the price and delivery estimate.";
+        } catch {
+          message.textContent = "We couldn’t confirm that your brief was saved. Try again, or use Copy brief to email CleanMa at " + email + ".";
+        } finally {
+          busy = false;
+          submitBrief.disabled = saved;
+        }
+      });
+    }
+  }
+</script>
+<style>
+  .service-shell { --sf:#101a31; --bg:#0a1225; --bd2:#344567; --tx:#f1f5ff; --tx2:#c0cce4; background: radial-gradient(ellipse at 12% 10%, #172e63, transparent 58%), var(--bg); color:var(--tx); min-height:70vh; padding:clamp(6.5rem,10vw,9rem) 1rem 4rem; }
+  .service-wrap { max-width:70rem; margin-inline:auto; }
+  .service-back { color:#aabfff; display:inline-block; margin-bottom:1.75rem; text-decoration:underline; text-underline-offset:4px; }
+  .service-grid { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr); align-items:start; gap:clamp(1.5rem,5vw,4rem); }
+  .service-overview h1 { color:var(--tx); font-size:clamp(2.2rem,5vw,4.1rem); line-height:1.04; margin:.5rem 0 1rem; }
+  .service-overview p, .service-form > p { color:var(--tx2); }
+  .service-tag { text-transform:uppercase; letter-spacing:.12em; font-size:.8rem; font-weight:700; }
+  .service-price { margin-top:1.5rem; }
+  .service-price strong { font-size:1.4rem; color:var(--tx); }
+  .service-steps { display:grid; gap:.45rem; margin-top:1.5rem; list-style:none; padding:0; }
+  .service-steps strong { color:#acc0ff; }
+  .service-form { min-width:0; padding:clamp(1rem,3vw,2rem); border:1px solid var(--bd2); border-radius:1.25rem; background:var(--sf); }
+  .service-form h2 { color:var(--tx); font-size:1.5rem; margin-bottom:.5rem; }
+  .service-form > p { margin-bottom:1.25rem; }
+  .service-form input[type=date] { color-scheme:dark; }
+  .extra-button { min-height:44px; border-radius:.65rem; white-space:normal; }
+  .extra-button[data-send-brief] { background:#3159d8; color:#fff; }
+  .extra-button:disabled { opacity:.55; cursor:not-allowed; }
+  .extras-copy-status { min-height:1.25rem; color:var(--tx2); }
+  .service-shell :is(a,button,input,textarea):focus-visible { outline:2px solid #aec3ff; outline-offset:3px; }
+  .extras-brief-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1rem; }
+  .extras-brief-field { display: grid; align-content: start; gap: .35rem; min-width: 0; }
+  .extras-brief-wide { grid-column: 1 / -1; }
+  .extras-brief-field label { font-weight: 600; }
+  .extras-brief-field input, .extras-brief-field textarea, .extras-brief-manual {
+    width: 100%; min-width: 0; min-height: 44px; padding: .5rem .65rem;
+    border: 1px solid var(--bd2); border-radius: .6rem; background: var(--bg); color: var(--tx);
+  }
+  .extras-brief-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: .75rem .25rem; }
+  .extras-copy-brief { border: 1px solid var(--bd2); border-radius: .6rem; padding-inline: .75rem; }
+  .extras-copy-brief[hidden], .extras-brief-manual[hidden] { display: none; }
+  @media (max-width: 760px) { .service-grid, .extras-brief-fields { grid-template-columns:minmax(0,1fr); } }
+</style>
