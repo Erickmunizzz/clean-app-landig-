@@ -19,6 +19,11 @@ const checkoutEnabled = process.env.CLEANMA_STANDALONE_PLANS_ENABLED === "true";
             <span class="standalone-icon" aria-hidden="true"><i class:list={["fa-solid", plan.icon]}></i></span>
             <h3 id={`standalone-title-${plan.slug}`}>{plan.title}</h3>
             <p class="standalone-description">{plan.description}</p>
+            <ul class="standalone-benefits">
+              {plan.benefits.map((benefit) => (
+                <li><span aria-hidden="true">✓</span><span>{benefit}</span></li>
+              ))}
+            </ul>
             <div class="standalone-rate">
               <p class="mb-0"><strong>£{plan.amountPence / 100}</strong> <span>{plan.unit}</span></p>
               <span data-standalone-price={plan.amountPence} class="standalone-estimate" hidden aria-live="polite"></span>
@@ -94,6 +99,18 @@ const checkoutEnabled = process.env.CLEANMA_STANDALONE_PLANS_ENABLED === "true";
   .standalone-price-note, .standalone-description, .standalone-rate span,
   .standalone-unavailable { color: var(--tx2); }
   .standalone-description { line-height: 1.55; }
+  .standalone-benefits {
+    display: grid;
+    gap: .55rem;
+    margin: .15rem 0 1.1rem;
+    padding: 0;
+    list-style: none;
+    color: var(--tx2);
+    font-size: .92rem;
+    line-height: 1.45;
+  }
+  .standalone-benefits li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .55rem; }
+  .standalone-benefits li > span:first-child { color: var(--pur, #1d4ed8); font-weight: 700; }
   .standalone-rate {
     border-top: 1px solid var(--bd2);
     width: 100%;
