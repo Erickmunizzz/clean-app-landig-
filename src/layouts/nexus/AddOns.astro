@@ -1,19 +1,20 @@
 ---
 const contactEmail = "contact@cleanmaapp.com";
 const websiteFields = [
+  { key: "site_name", label: "Website name", kind: "text", hint: "Use the name you want visitors to see." },
   { key: "colours", label: "Brand colours", kind: "text", hint: "For example: navy and white, or “recommend a palette”." },
   { key: "logo", label: "Logo", kind: "text", hint: "Tell us if you have a logo, share its public link, or say you need one. No upload required." },
   { key: "pages", label: "Pages and changes you want", kind: "textarea", hint: "For example: Home, Services, About and Get a Quote." },
 ];
 const briefs = [
-  { id: "website-refresh-brief", title: "Website Refresh", fields: [
+  { id: "website-refresh-brief", service: "website-modernisation", title: "Website Refresh", fields: [
     { key: "website", label: "Current website URL", kind: "url", hint: "Use the public website link, starting with https:// or http://." },
     ...websiteFields,
   ] },
-  { id: "website-build-brief", title: "Build a New Site", fields: websiteFields.map(field =>
+  { id: "website-build-brief", service: "new-website", title: "Build a New Site", fields: websiteFields.map(field =>
     field.key === "pages" ? { ...field, label: "Pages and features you need" } : field),
   },
-  { id: "custom-report-brief", title: "Custom Reporting", fields: [
+  { id: "custom-report-brief", service: "custom-reporting", title: "Custom Reporting", fields: [
     { key: "purpose", label: "What should the report show?", kind: "textarea", hint: "Tell us which question the report needs to answer. Do not include customer or employee records." },
     { key: "period_start", label: "Start date", kind: "date", hint: "" },
     { key: "period_end", label: "End date", kind: "date", hint: "" },
@@ -114,13 +115,17 @@ const extras = [
       ))}
     </div>
 
+    <p data-service-return class="price-note" role="status" hidden></p>
     <div class="extras-briefs" aria-label="Service briefs">
       {briefs.map((brief) => (
         <details id={brief.id} class="extras-brief">
           <summary>{brief.title} brief</summary>
-          <p>Complete each field before opening an email draft. You choose whether to send it. There’s no payment at this stage.</p>
-          <form data-extra-brief={brief.title} data-contact-email={contactEmail} action={`mailto:${contactEmail}`} method="post" enctype="text/plain">
+          <p>Complete the brief first. If Checkout is available at a confirmed price, you can pay securely after the brief is saved. We’ll confirm delivery timing after payment. Please don’t share passwords or payment details here.</p>
+          <form data-extra-brief={brief.title} data-service={brief.service} data-contact-email={contactEmail} action={`mailto:${contactEmail}`} method="post" enctype="text/plain">
             <div class="extras-brief-fields">
+              <div class="extras-brief-field"><label for={`${brief.id}-email`}>Your email <span aria-hidden="true">*</span></label>
+                <input type="email" id={`${brief.id}-email`} name="email" autocomplete="email" maxlength="254" required />
+              </div>
               {brief.fields.map((field) => {
                 const id = `${brief.id}-${field.key}`;
                 return (
@@ -138,7 +143,7 @@ const extras = [
               })}
             </div>
             <div class="extras-brief-actions">
-              <button class="bgrd btn extra-button" type="submit">Open email draft</button>
+              <button class="bgrd btn extra-button" type="submit" data-send-brief>Submit brief</button>
               <button class="extra-button extras-copy-brief" type="submit" data-brief-copy hidden>Copy brief instead</button>
             </div>
             <textarea class="extras-brief-manual" aria-label="Prepared enquiry text" rows="5" readonly hidden></textarea>
@@ -174,6 +179,22 @@ const extras = [
   const context = contact?.querySelector<HTMLElement>("[data-enquiry-context]");
 
   if (extras) {
+    const returnNotice = extras.querySelector<HTMLElement>("[data-service-return]");
+    const checkoutReturn = new URLSearchParams(window.location.search).get("service_order");
+    if (returnNotice && (checkoutReturn === "returned" || checkoutReturn === "cancelled")) {
+      returnNotice.hidden = false;
+      returnNotice.textContent = checkoutReturn === "returned"
+        ? "Thanks for returning from Stripe. CleanMa starts after payment is confirmed. Simple requests may be ready within a few hours; we’ll confirm timing based on your brief."
+        : "Checkout was closed. Your brief was saved; contact CleanMa if you would like to continue.";
+    }
+    const servicePrices: Promise<Record<string, number>> = fetch("/api/standalone-billing", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "public_service_catalog" }),
+    }).then(async response => {
+      if (!response.ok) return {};
+      const value = await response.json();
+      return value.prices && typeof value.prices === "object" ? value.prices as Record<string, number> : {};
+    }).catch(() => ({}));
     for (const link of extras.querySelectorAll<HTMLAnchorElement>("[data-brief-target]")) {
       link.addEventListener("click", () => {
         const target = document.getElementById(link.dataset.briefTarget || "");
@@ -188,18 +209,31 @@ const extras = [
       const output = form.querySelector<HTMLTextAreaElement>(".extras-brief-manual");
       const message = form.querySelector<HTMLElement>(".extras-copy-status");
       const copyBrief = form.querySelector<HTMLButtonElement>("[data-brief-copy]");
-      if (!output || !message || !copyBrief) continue;
+      const submitBrief = form.querySelector<HTMLButtonElement>("[data-send-brief]");
+      const contact = form.querySelector<HTMLInputElement>("input[name=email]");
+      const service = form.dataset.service;
+      if (!output || !message || !copyBrief || !submitBrief || !contact || !service) continue;
+      let currentPrice: number | undefined;
+      let requestId: string | undefined;
+      let busy = false;
+      let saved = false;
+      void servicePrices.then(prices => {
+        if (Number.isSafeInteger(prices[service]) && Number(prices[service]) > 0) {
+          currentPrice = Number(prices[service]);
+          submitBrief.textContent = "Save brief and open Stripe · " + new Intl.NumberFormat("en-GB", {style:"currency",currency:"GBP"}).format(currentPrice / 100);
+        }
+      });
       copyBrief.hidden = false;
       form.addEventListener("input", () => {
         for (const field of fields) field.setCustomValidity("");
         output.hidden = true;
-        message.textContent = "";
+        if (!saved) message.textContent = "";
       });
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         const title = form.dataset.extraBrief;
         const email = form.dataset.contactEmail;
-        if (!title || !email) return;
+        if (!title || !email || busy) return;
         for (const field of fields) {
           field.setCustomValidity(field.value.trim() ? "" : "Complete this field before preparing your brief.");
         }
@@ -213,7 +247,13 @@ const extras = [
           end.setCustomValidity("End date must be on or after the start date.");
         }
         if (!form.reportValidity()) return;
-        const body = fields.map((field) => `${field.dataset.briefLabel}: ${field.value.trim()}`).join("\r\n");
+        const websiteName = fields.find(field => field.name === "site_name");
+        const orderedFields = websiteName ? [websiteName, ...fields.filter(field => field !== websiteName)] : fields;
+        const body = orderedFields.map((field) => `${field.dataset.briefLabel}: ${field.value.trim()}`).join("\r\n");
+        if (body.length > 1150) {
+          message.textContent = "Your brief is too long. Shorten it to 1,150 characters so it can be saved.";
+          return;
+        }
         output.value = `To: ${email}\nSubject: CleanMa enquiry: ${title}\n\n${body}`;
         if (event.submitter === copyBrief) {
           try {
@@ -227,16 +267,41 @@ const extras = [
           }
           return;
         }
-        const draft = `mailto:${email}?subject=${encodeURIComponent(`CleanMa enquiry: ${title}`)}&body=${encodeURIComponent(body)}`;
-        if (draft.length > 1800) {
-          output.hidden = false;
-          output.focus();
-          output.select();
-          message.textContent = "Your brief is too long for an email draft link. Copy the selected text and paste it into your email.";
-          return;
+        if (saved) return;
+        busy = true;
+        submitBrief.disabled = true;
+        message.textContent = "Saving your brief…";
+        requestId ||= crypto.randomUUID();
+        try {
+          const response = await fetch("/api/standalone-billing", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "public_service_submit", service, requestId, email: contact.value.trim(),
+              website: website?.value.trim().split(/[?#]/,1)[0] || null, brief: body, ...(currentPrice === undefined ? {} : {amount:currentPrice}),
+            }),
+          });
+          const result = await response.json();
+          if (!response.ok || result.saved !== true || typeof result.reference !== "string") throw new Error();
+          if (typeof result.url === "string" && result.payment === "available") {
+            const checkout = new URL(result.url);
+            if (checkout.origin !== "https://checkout.stripe.com") throw new Error();
+            saved = true;
+            message.textContent = "Brief saved. Opening Stripe…";
+            window.location.assign(checkout.href);
+            return;
+          }
+          if (result.payment === "processing") {
+            message.textContent = "Brief saved (" + result.reference + "). Checkout is still preparing. Select the button again to resume.";
+            return;
+          }
+          saved = true;
+          message.textContent = "Brief saved (" + result.reference + "). No payment has been taken. CleanMa will confirm the price and delivery estimate.";
+        } catch {
+          message.textContent = "We couldn’t confirm that your brief was saved. Try again, or use Copy brief to email CleanMa at " + email + ".";
+        } finally {
+          busy = false;
+          submitBrief.disabled = saved;
         }
-        message.textContent = "If your email app doesn’t open, use Copy brief instead. Nothing has been sent.";
-        window.location.href = draft;
       });
     }
   }
