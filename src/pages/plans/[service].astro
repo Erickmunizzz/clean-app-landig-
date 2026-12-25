@@ -30,7 +30,7 @@ const briefs = [
 const { brief } = Astro.props;
 const contactEmail = "contact@cleanmaapp.com";
 ---
-<Base proportionateFooterLogo title={brief.title + " | CleanMa"} description={brief.intro} canonical={`https://cleanmaapp.com/plans/${brief.service}`}>
+<Base proportionateFooterLogo serviceBriefLayout title={brief.title + " | CleanMa"} description={brief.intro} canonical={`https://cleanmaapp.com/plans/${brief.service}`}>
   <section class="service-shell" aria-labelledby="service-title">
     <div class="service-wrap">
       <a class="service-back" href="/#add-ons">← Back to optional extras</a>
@@ -197,7 +197,9 @@ const contactEmail = "contact@cleanmaapp.com";
   }
 </script>
 <style>
-  .service-shell { --sf:#101a31; --bg:#0a1225; --bd2:#344567; --tx:#f1f5ff; --tx2:#c0cce4; background: radial-gradient(ellipse at 12% 10%, #172e63, transparent 58%), var(--bg); color:var(--tx); min-height:70vh; padding:clamp(6.5rem,10vw,9rem) 1rem 4rem; }
+  /* The promotion can wrap on phones or translated pages. Keep its whole header in the layout, not over the brief. */
+  :global(body.service-brief-layout > header.header) { position:relative; top:auto; transform:none; }
+  .service-shell { --sf:#101a31; --bg:#0a1225; --bd2:#344567; --tx:#f1f5ff; --tx2:#c0cce4; background: radial-gradient(ellipse at 12% 10%, #172e63, transparent 58%), var(--bg); color:var(--tx); min-height:70vh; padding:clamp(1.75rem,4vw,3rem) 1rem 4rem; }
   .service-wrap { max-width:70rem; margin-inline:auto; }
   .service-back { color:#aabfff; display:inline-block; margin-bottom:1.75rem; text-decoration:underline; text-underline-offset:4px; }
   .service-grid { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr); align-items:start; gap:clamp(1.5rem,5vw,4rem); }
