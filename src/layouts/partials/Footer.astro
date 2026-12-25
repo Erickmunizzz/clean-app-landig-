@@ -5,6 +5,8 @@ import ImageMod from "@/layouts/components/ImageMod.astro";
 import { markdownify } from "@/lib/utils/textConverter";
 import type { Menu } from "@/types";
 
+const { proportionateLogo = false } = Astro.props;
+
 const {
   footer_primary,
   footer_resource,
@@ -21,13 +23,25 @@ const {
     <div class="flex lg:justify-between flex-wrap gap-x-10 gap-y-10">
       <!-- Column 1 - Logo & Contact -->
       <div class="max-w-95 mb-20 text-lg text-text">
-        <ImageMod
-          src="/images/cleanma-official.png"
-          width={156}
-          height={50}
-          class="h-12.5"
-          alt="CleanMa"
-        />
+        {proportionateLogo ? (
+          <img
+            src="/images/cleanma-official.png"
+            width="360"
+            height="195"
+            alt="CleanMa"
+            loading="lazy"
+            decoding="async"
+            style="display:block;height:50px;width:auto;max-width:100%;object-fit:contain"
+          />
+        ) : (
+          <ImageMod
+            src="/images/cleanma-official.png"
+            width={156}
+            height={50}
+            class="h-12.5"
+            alt="CleanMa"
+          />
+        )}
 
 
       </div>
