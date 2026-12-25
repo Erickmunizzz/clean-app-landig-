@@ -31,6 +31,27 @@ const extras = [
     briefPath: "/plans/custom-reporting",
   },
 ].filter((extra) => !standaloneEnabled || extra.status !== "Planned add-on");
+const plannedExtras = [
+  {
+    title: "Google Reviews Automation", icon: "fa-star",
+    price: "£14.99", unit: "/ month",
+    description: "Plan to ask more customers for honest reviews without manually sending the same reminder.",
+    details: ["Send a review invitation after a completed service.", "Use your own Google Business Profile review link.", "Track invitation delivery and follow-ups without promising a rating."],
+  },
+  {
+    title: "Online Booking", icon: "fa-calendar-check",
+    price: "£24.99", unit: "/ month",
+    description: "Give customers a simpler way to request cleaning services, even when you’re away from your desk.",
+    details: ["Set service types, service areas and availability.", "Collect the details needed to handle a booking request.", "Review incoming requests in one place."],
+  },
+  {
+    title: "AI Receptionist", icon: "fa-headset",
+    price: "From £59.99", unit: "/ month + call minutes",
+    description: "Plan to answer enquiries when your team is busy, collect customer details and arrange a follow-up.",
+    details: ["Handle common incoming call enquiries.", "Capture contact details and cleaning requirements.", "Route requests for an appointment or callback."],
+    note: "Included minutes and usage charges are not yet confirmed.",
+  },
+];
 ---
 <section id="add-ons" class="sp extras" aria-labelledby="extras-title">
   <div class="container">
@@ -92,6 +113,29 @@ const extras = [
         </article>
       ))}
     </div>
+
+    <section class="planned-extras" aria-labelledby="planned-extras-title">
+      <header class="planned-extras-heading">
+        <span class="extra-label">Product roadmap</span>
+        <h3 id="planned-extras-title">More tools for your business</h3>
+        <p>Coming soon. These are planned services with proposed pricing in GBP. They aren’t available to buy or activate yet.</p>
+      </header>
+      <div class="extras-grid">
+        {plannedExtras.map((extra) => (
+          <article class="extra-card planned-extra">
+            <span class="extra-label"><i class:list={["fa-solid", extra.icon]} aria-hidden="true"></i> Coming soon</span>
+            <h3>{extra.title}</h3>
+            <p>{extra.description}</p>
+            <p class="extra-price"><strong>{extra.price}</strong> <span>{extra.unit}</span></p>
+            {extra.note && <p class="planned-extra-note">{extra.note}</p>}
+            <details class="planned-detail">
+              <summary class="extra-link" aria-label={`Explore planned features: ${extra.title}`}>Explore planned features <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+              <ul>{extra.details.map(detail => <li>{detail}</li>)}</ul>
+            </details>
+          </article>
+        ))}
+      </div>
+    </section>
 
     <p data-service-return class="price-note" role="status" hidden></p>
     <div id="extras-contact" class="extras-contact" tabindex="-1" aria-labelledby="extras-contact-title">
@@ -332,6 +376,18 @@ const extras = [
   }
 
   .extra-link:hover { text-decoration: underline; }
+  .planned-extras { margin-top: clamp(2rem, 5vw, 4rem); }
+  .planned-extras-heading { max-width: 42rem; }
+  .planned-extras-heading .extra-label { margin-bottom: .5rem; color: var(--pur); }
+  .planned-extras-heading h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+  .planned-extras-heading p, .planned-extra-note { color: var(--tx2); line-height: 1.55; }
+  .planned-extra .planned-extra-note { font-size: .82rem; }
+  .planned-detail { width:100%; margin-top:.5rem; border-top:1px solid var(--bd2); }
+  .planned-detail summary { width:100%; justify-content:space-between; list-style:none; cursor:pointer; }
+  .planned-detail summary::-webkit-details-marker { display:none; }
+  .planned-detail[open] summary i { transform:rotate(180deg); }
+  .planned-detail ul { padding-left:1.15rem; margin:.35rem 0 .5rem; color:var(--tx2); font-size:.875rem; line-height:1.55; }
+  .planned-detail li { list-style:disc; margin-bottom:.35rem; }
   .website-copy .website-brief { margin-top: .7rem; }
 
   .extra-card .extra-price {
