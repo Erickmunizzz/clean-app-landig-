@@ -30,7 +30,7 @@ const briefs = [
 const { brief } = Astro.props;
 const contactEmail = "contact@cleanmaapp.com";
 ---
-<Base title={brief.title + " | CleanMa"} description={brief.intro} canonical={`https://cleanmaapp.com/plans/${brief.service}`}>
+<Base proportionateFooterLogo title={brief.title + " | CleanMa"} description={brief.intro} canonical={`https://cleanmaapp.com/plans/${brief.service}`}>
   <section class="service-shell" aria-labelledby="service-title">
     <div class="service-wrap">
       <a class="service-back" href="/#add-ons">← Back to optional extras</a>
